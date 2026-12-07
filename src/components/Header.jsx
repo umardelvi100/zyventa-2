@@ -1,30 +1,89 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, Menu, X, ArrowRight, Truck, Layers } from 'lucide-react';
+import { ChevronDown, Menu, X, ArrowRight, ArrowUpRight } from 'lucide-react';
 import contentData from '@/data/zyventaContent.json';
+import { SHOP_CHANNELS } from '@/components/site/shopLinks';
+import { ABOUT_LINKS, PARTNER_LINKS } from '@/components/site/aboutLinks';
 
+// Each dropdown opens a list of separate pages. Products lists every therapy area, then "View all products".
+const CATEGORIES = (contentData.categories || []).filter((c) => c !== 'All');
+const MENUS = {
+  about: {
+    label: 'About us',
+    base: '/about-us',
+    exclude: '/about-us/partner',
+    links: ABOUT_LINKS.map(({ href, label }) => ({ href, label })),
+  },
+  partnerships: {
+    label: 'Partnerships',
+    base: '/about-us/partner',
+    links: PARTNER_LINKS.map(({ href, label }) => ({ href, label })),
+  },
+  products: {
+    label: 'Products',
+    base: '/our-range-products',
+    links: [
+      ...CATEGORIES.map((c) => ({ href: `/our-range-products?category=${encodeURIComponent(c)}`, label: c })),
+      { href: '/brands/samcomed', label: 'Medical consumables' },
+      { href: '/our-range-products', label: 'View all products', strong: true },
+    ],
+  },
+  shop: {
+    label: 'Shop',
+    base: '/online-store',
+    links: [
+      ...SHOP_CHANNELS.map((c) => ({ href: c.href, label: c.short, note: c.note, external: true })),
+      { href: '/online-store', label: 'View online products', strong: true },
+    ],
+  },
+};
+
+// A menu link: internal pages use Link, marketplaces open in a new tab.
+function MenuLink({ l, className }) {
+  const body = (
+    <>
+      <span>{l.label}{l.sub && <span className="ml-1.5 text-[0.7em] font-medium opacity-70">{l.sub}</span>}{l.note && <span className="ml-2 tag tag-neutral align-middle">{l.note}</span>}</span>
+      {l.strong && <ArrowRight className="w-4 h-4" aria-hidden="true" />}
+      {l.external && <ArrowUpRight className="w-4 h-4 text-ink-60" aria-hidden="true" />}
+    </>
+  );
+  if (l.external) {
+    return (
+      <a href={l.href} target="_blank" rel="noopener noreferrer" className={className} aria-label={`${l.label} (opens in a new tab)`}>
+        {body}
+      </a>
+    );
+  }
+  return <Link href={l.href} className={className}>{body}</Link>;
+}
+
+// Primary items are uppercase; secondary items (Careers, Blog) are quieter, as on amgen.com.
 const NAV_LINKS = [
   { href: '/', label: 'Home', exact: true },
-  { href: '/about-us', label: 'About' },
-  { href: '/services', label: 'Services' },
-  { dropdown: true },
-  { href: '/careers', label: 'Careers' },
-  { href: '/faq', label: 'FAQ' },
-  { href: '/blogs', label: 'Blog' },
+  { menu: 'about' },
+  { menu: 'partnerships' },
+  { menu: 'products' },
+  { menu: 'shop' },
+  { href: '/careers', label: 'Careers', secondary: true },
+  { href: '/blogs', label: 'Blog', secondary: true },
 ];
 
-const PRODUCT_LINKS = [
-  { href: '/our-range-products', label: 'Our range', description: 'Branded pharmaceuticals, generics and OTC products', Icon: Truck },
-  { href: '/online-store', label: 'Online store', description: 'Consumer healthcare, derma and CNS products', Icon: Layers },
-];
+// Split a list into columns of at most `size` links.
+const columns = (links, size = 4) => {
+  const out = [];
+  for (let i = 0; i < links.length; i += size) out.push(links.slice(i, i + size));
+  return out;
+};
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
+  // A menu opened by hovering stays open on the click that usually follows; a second click closes it.
+  const openedByHover = useRef(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -34,24 +93,41 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Escape closes any open menu (keyboard users)
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpenMenu(null);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   // Close menus on page change
   useEffect(() => {
     setMobileMenuOpen(false);
-    setDropdownOpen(false);
+    setOpenMenu(null);
   }, [pathname]);
 
   const isActive = (href, exact) => (exact ? pathname === href : pathname.startsWith(href));
-  const productsActive = PRODUCT_LINKS.some((l) => pathname.startsWith(l.href));
 
-  // Bold labels; hover/active draw a green underline and darken the text.
-  const desktopLinkClass = (active) =>
-    `relative text-[0.95rem] font-bold py-2 transition-colors duration-200 hover:text-brand-navy focus-visible:outline-none focus-visible:text-brand-navy after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[3px] after:rounded-full after:bg-brand-green after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100 ${
-      active ? 'text-brand-navy after:scale-x-100' : 'text-ink-80 after:scale-x-0'
+  // Amgen-style top bar: Poppins, uppercase primary items; the open item becomes a dark tab
+  // that joins a full-width dark panel below the header.
+  const navItemClass = (active, open, secondary) =>
+    `font-nav relative h-full flex items-center gap-1 whitespace-nowrap px-2 xl:px-4 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[rgb(var(--c-logo-orange))] ${
+      secondary ? 'text-[0.8125rem] xl:text-[0.875rem] font-medium normal-case' : 'text-[0.8125rem] xl:text-[0.875rem] font-medium uppercase tracking-[0.02em]'
+    } ${
+      open ? 'bg-[rgb(var(--c-menu))] text-white' : secondary ? 'text-ink-60 hover:text-[rgb(var(--c-logo-navy))]' : 'text-[rgb(var(--c-logo-navy))] hover:bg-[rgb(var(--c-logo-navy)/0.06)]'
+    } ${
+      active && !open ? 'after:absolute after:left-3 after:right-3 xl:after:left-4 xl:after:right-4 after:bottom-0 after:h-[3px] after:bg-[rgb(var(--c-logo-orange))]' : ''
     }`;
 
   return (
     <header
       id="siteHeader"
+      onMouseLeave={() => setOpenMenu(null)}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 site-header-scrolled ${isScrolled ? 'shadow-[0_8px_24px_-16px_rgb(var(--c-navy)/0.35)]' : ''}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -59,69 +135,56 @@ export default function Header() {
           <Link
             href="/"
             className="flex items-center rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
-            aria-label="Zyventa Biocare home"
+            aria-label="Zyventa home"
           >
             <img
-              src={contentData.site.logo}
-              alt="Zyventa Biocare Drug Store LLC - Creating Healthy Tomorrow"
-              width={1200}
-              height={213}
+              src="/assets/logos/zyventa-biocare-logo-header.png"
+              alt="Zyventa Biocare - Creating Healthy Tomorrow"
+              width={1248}
+              height={210}
               className={`w-auto object-contain transition-[height] duration-300 ${isScrolled ? 'h-9 sm:h-10 lg:h-11' : 'h-9 sm:h-11 lg:h-12'}`}
             />
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-8" aria-label="Main">
-            {NAV_LINKS.map((link) =>
-              link.dropdown ? (
-                <div
-                  key="products"
-                  className="relative"
-                  onMouseEnter={() => setDropdownOpen(true)}
-                  onMouseLeave={() => setDropdownOpen(false)}
-                >
-                  <button
-                    type="button"
-                    className={`flex items-center gap-1 ${desktopLinkClass(productsActive)}`}
-                    aria-expanded={dropdownOpen}
-                    onClick={() => setDropdownOpen((o) => !o)}
+          <nav className="hidden lg:flex self-stretch items-stretch" aria-label="Main">
+            {NAV_LINKS.map((link) => {
+              if (!link.menu) {
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onMouseEnter={() => setOpenMenu(null)}
+                    className={navItemClass(isActive(link.href, link.exact), false, link.secondary)}
                   >
-                    Products
-                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`} />
-                  </button>
-
-                  {dropdownOpen && (
-                    <div className="absolute top-full -left-4 pt-3 z-50">
-                      <div className="w-80 bg-white rounded-md border border-brand-border shadow-[0_24px_48px_-24px_rgb(var(--c-navy)/0.35)] p-2 animate-fade-up">
-                        {PRODUCT_LINKS.map(({ href, label, description, Icon }) => (
-                          <Link
-                            key={href}
-                            href={href}
-                            className="flex items-start gap-3 p-3 rounded hover:bg-brand-sand transition-colors"
-                          >
-                            <span className="p-2 rounded bg-brand-sand text-brand-blue">
-                              <Icon className="w-4 h-4" />
-                            </span>
-                            <span>
-                              <span className="block text-sm font-bold text-brand-navy">{label}</span>
-                              <span className="block text-xs text-ink-60 mt-0.5">{description}</span>
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <Link key={link.href} href={link.href} className={desktopLinkClass(isActive(link.href, link.exact))}>
-                  {link.label}
-                </Link>
-              )
-            )}
+                    {link.label}
+                  </Link>
+                );
+              }
+              const menu = MENUS[link.menu];
+              const open = openMenu === link.menu;
+              return (
+                <button
+                  key={link.menu}
+                  type="button"
+                  onMouseEnter={() => { if (openMenu !== link.menu) openedByHover.current = true; setOpenMenu(link.menu); }}
+                  onClick={() => {
+                    setOpenMenu((cur) => (cur === link.menu && !openedByHover.current ? null : link.menu));
+                    openedByHover.current = false;
+                  }}
+                  aria-expanded={open}
+                  aria-controls={`menu-${link.menu}`}
+                  className={navItemClass(pathname.startsWith(menu.base) && !(menu.exclude && pathname.startsWith(menu.exclude)), open, false)}
+                >
+                  {menu.label}
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
+              );
+            })}
           </nav>
 
           <div className="hidden lg:flex">
-            <Link href="/contact-us" className="btn btn-accent !py-2.5">
+            <Link href="/contact-us" className="btn btn-accent !py-2.5 whitespace-nowrap">
               Contact us <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
@@ -139,20 +202,73 @@ export default function Header() {
         </div>
       </div>
 
+      {/* Desktop dropdown: full-width dark panel, links in columns split by thin rules */}
+      {openMenu && MENUS[openMenu] && (
+        <div id={`menu-${openMenu}`} className="hidden lg:block absolute left-0 right-0 top-full bg-[rgb(var(--c-menu)/0.98)] text-white shadow-[0_30px_60px_-30px_rgb(0_0_0/0.5)] animate-fade-up">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
+            <div className="flex">
+              {columns(MENUS[openMenu].links.filter((l) => !l.strong)).map((col, ci) => (
+                <ul key={ci} className={`min-w-[15rem] space-y-1 ${ci > 0 ? 'ml-10 pl-10 border-l border-white/20' : ''}`}>
+                  {col.map((l) => (
+                    <li key={l.href}>
+                      <MenuLink
+                        l={l}
+                        className="font-nav group flex items-center gap-2 py-1.5 text-[0.95rem] font-semibold text-white hover:text-[rgb(var(--c-logo-orange))] transition-colors [&_.tag]:bg-white/15 [&_.tag]:text-white [&_svg]:text-white/60"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+            {MENUS[openMenu].links.filter((l) => l.strong).map((l) => (
+              <div key={l.href} className="mt-7 pt-5 border-t border-white/15">
+                <MenuLink l={l} className="font-nav inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.04em] text-[rgb(var(--c-logo-orange))] hover:text-white transition-colors" />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Mobile drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-brand-paper border-b border-brand-border px-6 pt-2 pb-8 animate-fade-up">
           <nav className="flex flex-col" aria-label="Mobile">
-            {[...NAV_LINKS.filter((l) => !l.dropdown), ...PRODUCT_LINKS].map((link) => {
-              const active = isActive(link.href, link.exact);
+            {NAV_LINKS.map((link) => {
+              if (!link.menu) {
+                const active = isActive(link.href, link.exact);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`font-display font-bold text-2xl py-3 border-b border-brand-border transition-colors hover:text-brand-blue ${active ? 'text-brand-blue' : 'text-brand-navy'}`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              }
+              const menu = MENUS[link.menu];
+              const open = openMenu === link.menu;
               return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`font-display font-bold text-2xl py-3 border-b border-brand-border transition-colors hover:text-brand-blue hover:pl-1 ${active ? 'text-brand-blue' : 'text-brand-navy'}`}
-                >
-                  {link.label}
-                </Link>
+                <div key={link.menu} className="border-b border-brand-border">
+                  <button
+                    type="button"
+                    onClick={() => setOpenMenu(open ? null : link.menu)}
+                    aria-expanded={open}
+                    className="w-full flex items-center justify-between font-display font-bold text-2xl py-3 text-brand-navy"
+                  >
+                    {menu.label}
+                    <ChevronDown className={`w-5 h-5 transition-transform ${open ? 'rotate-180' : ''}`} />
+                  </button>
+                  {open && (
+                    <ul className="pb-3">
+                      {menu.links.map((l) => (
+                        <li key={l.href}>
+                          <MenuLink l={l} className={`flex items-center justify-between py-2 pl-1 ${l.strong ? 'font-bold text-brand-blue' : 'text-ink-80'}`} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               );
             })}
           </nav>

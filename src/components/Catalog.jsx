@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import Link from 'next/link';
 import { Search, ArrowRight, ArrowUpRight } from 'lucide-react';
 import contentData from '@/data/zyventaContent.json';
 import imageSizes from '@/data/imageSizes.json';
@@ -11,13 +13,16 @@ const { productBadges } = contentData;
 // backgrounds, so they sit on these tints with mix-blend-multiply.
 export const THERAPY_STYLES = {
   'Cardiovascular': { tint: '#FBE6E4', accent: '#B42318', short: 'CV' },
-  'CNS & Neurology': { tint: '#ECE6F6', accent: '#5B3A8E', short: 'CNS' },
-  'Orthopedic & Pain Care': { tint: '#FCEBDA', accent: '#B4561A', short: 'Ortho' },
+  'CNS': { tint: '#ECE6F6', accent: '#5B3A8E', short: 'CNS' },
+  'Orthopedic': { tint: '#FCEBDA', accent: '#B4561A', short: 'Ortho' },
   'Metabolic & Diabetes': { tint: '#E2F2EC', accent: '#1F7A5C', short: 'Metabolic' },
   'Dermatology': { tint: '#FBE8F0', accent: '#A23B67', short: 'Derma' },
-  'Anorectal Care': { tint: '#E3EEF7', accent: '#1D5F8A', short: 'Anorectal' },
+  'Gastroenterology': { tint: '#E3EEF7', accent: '#1D5F8A', short: 'Gastro' },
+  'Nutraceuticals': { tint: '#EEF3DF', accent: '#55702A', short: 'Nutra' },
+  'Cosmetics': { tint: '#FBEAE6', accent: '#B0473A', short: 'Cosmetics' },
 };
 const DEFAULT_STYLE = { tint: '#EEF1F4', accent: '#334155', short: '' };
+
 export const therapyStyle = (category) => THERAPY_STYLES[category] || DEFAULT_STYLE;
 
 const verifiedPacks = new Set(contentData.packShotVerified || []);
@@ -103,7 +108,7 @@ export function ProductVisual({ product, size = 'card', imgClassName = '', fill 
         <span>
           <span className="block font-display text-xl sm:text-2xl leading-none text-ink">{product.name}</span>
           {product.availableStrengths && (
-            <span className="block mt-1 text-[10px] text-ink-60 line-clamp-1">{product.availableStrengths}</span>
+            <span className="block mt-1 text-xs text-ink-60 line-clamp-1">{product.availableStrengths}</span>
           )}
         </span>
         <span className="text-[9px] text-ink-60 line-clamp-1">{form}</span>
@@ -177,11 +182,10 @@ export function ChipGroup({ label, options, value, onChange }) {
 }
 
 // Therapy-area tiles that double as the main category filter.
-export function TherapyTiles({ categories, products, value, onChange }) {
+export function TherapyTiles({ categories, products, value, onChange, showExtraSegments = false }) {
   return (
     <Reveal stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
       {categories.map((cat) => {
-        const items = products.filter((p) => p.category === cat);
         const style = therapyStyle(cat);
         const active = value === cat;
         return (
@@ -195,17 +199,7 @@ export function TherapyTiles({ categories, products, value, onChange }) {
             }`}
             style={{ background: style.tint, '--tw-ring-color': style.accent }}
           >
-            <div className="flex -space-x-5 h-20">
-              {[...items].sort((a, b) => hasPackShot(b) - hasPackShot(a)).slice(0, 3).map((p) => (
-                <span key={p.id} className="w-20 h-20 rounded-xl bg-white/70 flex items-center justify-center p-2 border border-white">
-                  <ProductVisual product={p} size="thumb" />
-                </span>
-              ))}
-            </div>
-            <p className="mt-6 font-display text-2xl sm:text-[1.7rem] leading-tight" style={{ color: style.accent }}>{cat}</p>
-            <p className="mt-2 text-sm font-semibold text-ink-60">
-              {items.length} {items.length === 1 ? 'product' : 'products'}
-            </p>
+            <p className="pr-10 font-display text-2xl sm:text-[1.7rem] leading-tight" style={{ color: style.accent }}>{cat}</p>
             <ArrowUpRight
               className="absolute top-5 right-5 w-6 h-6 opacity-60 group-hover:opacity-100 transition-opacity"
               style={{ color: style.accent }}
@@ -214,22 +208,93 @@ export function TherapyTiles({ categories, products, value, onChange }) {
           </button>
         );
       })}
+      {showExtraSegments && (
+        <Link
+          href="/brands/samcomed"
+          className="group relative text-left rounded-xl p-6 pb-7 overflow-hidden transition-all duration-300 hover:-translate-y-1 bg-white border border-brand-border"
+        >
+          <p className="pr-10 font-display text-2xl sm:text-[1.7rem] leading-tight text-brand-navy">Medical Consumables</p>
+          <ArrowUpRight className="absolute top-5 right-5 w-6 h-6 opacity-60 group-hover:opacity-100 transition-opacity text-brand-navy" aria-hidden="true" />
+        </Link>
+      )}
+      {showExtraSegments &&
+        (contentData.comingSoonSegments || []).map((seg) => (
+          <div key={seg} className="relative rounded-xl p-6 pb-7 border-2 border-dashed border-[#E06A00]/40 bg-[#FFF6EE]">
+            <p className="pr-10 font-display text-2xl sm:text-[1.7rem] leading-tight text-brand-navy/60">{seg}</p>
+            <p className="mt-2 text-sm font-bold text-[#C25A00]">Coming soon</p>
+          </div>
+        ))}
     </Reveal>
   );
 }
 
-export function ProductCard({ product, onOpen, actionLabel, showMarketplaces = false }) {
+// Small round marketplace icons: one per marketplace that sells this product, each opening
+// its listing directly (the first pack size with a link, when there are several).
+const MARKETPLACE_ICONS = [
+  { key: 'amazon', name: 'Amazon', icon: '/assets/logos/marketplaces/amazon-circle.svg' },
+  { key: 'noon', name: 'noon', icon: '/assets/logos/marketplaces/noon-circle.svg' },
+  { key: 'trendyol', name: 'Trendyol', icon: '/assets/logos/marketplaces/trendyol-circle.svg' },
+];
+export function MarketplaceIcons({ product, className = '' }) {
+  const listings = product.marketplaces || [];
+  const items = MARKETPLACE_ICONS
+    .map((m) => ({ ...m, href: (listings.find((l) => l[m.key]) || {})[m.key] }))
+    .filter((m) => m.href);
+  if (items.length === 0) return null;
+  return (
+    <div className={`flex items-center gap-2.5 ${className}`}>
+      <span className="text-xs font-bold uppercase tracking-[0.14em] text-ink-60">Buy online</span>
+      {items.map((m) => (
+        <a
+          key={m.key}
+          href={m.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`Buy ${product.name} on ${m.name}`}
+          aria-label={`Buy ${product.name} on ${m.name} (opens in a new tab)`}
+          className="block w-9 h-9 rounded-full shadow-[0_2px_6px_rgb(0_0_0/0.15)] transition-transform hover:-translate-y-0.5 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--c-logo-orange))]"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={m.icon} alt="" width={36} height={36} className="w-9 h-9 rounded-full" />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+// "30 tablets (3 × 10 blister packs)" -> "30 tablets", for the small pack-size chip on a card.
+const shortPack = (pack) => pack.split(' · ')[0].replace(/\s*\(.*\)\s*$/, '').trim();
+
+// What a card shows under the product name: every strength (each one switches the card
+// photo when we have a pack shot for it), or the pack sizes, or the single pack size.
+function productOptions(product) {
+  const strengths = (product.availableStrengths || '').split(',').map((x) => x.trim()).filter(Boolean);
+  if (strengths.length) return { label: strengths.length > 1 ? 'Available strengths' : 'Strength', items: strengths, pick: strengths.length > 1 };
+  const packs = (product.marketplaces || []).map((l) => l.label).filter(Boolean);
+  if (packs.length > 1) return { label: 'Pack sizes', items: packs, pick: false };
+  if (product.packSize) return { label: 'Pack size', items: [shortPack(product.packSize)], pick: false };
+  return null;
+}
+
+export function ProductCard({ product, onOpen, actionLabel, showMarketplaces = false, marketplaceIcons = false }) {
   const highlights = productHighlights(product.id);
   const style = therapyStyle(product.category);
+  const options = productOptions(product);
+  const [picked, setPicked] = useState(0);
+  const variants = product.images || [];
+  const variantIndex = options?.pick ? variants.findIndex((v) => v.label === options.items[picked]) : -1;
+  const shown = variantIndex >= 0 ? { ...product, image: variants[variantIndex].src } : product;
+  // Open the quick view on the strength the visitor picked on the card.
+  const open = () => onOpen(variantIndex > 0 ? { ...product, initialVariant: variantIndex } : product);
   return (
     <article className="group flex h-full flex-col rounded-2xl bg-white border border-brand-border overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_48px_-24px_rgb(var(--c-navy)/0.35)]">
       <button
         type="button"
-        onClick={() => onOpen(product)}
+        onClick={open}
         className="relative block w-full aspect-[4/3] shrink-0 overflow-hidden bg-brand-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-green"
         aria-label={`View ${product.name}`}
       >
-        <ProductVisual frame product={product} />
+        <ProductVisual frame product={shown} />
         {highlights.length > 0 && (
           <span className="absolute top-3 left-3 flex flex-col items-start gap-1">
             {highlights.map((h) => (
@@ -243,7 +308,7 @@ export function ProductCard({ product, onOpen, actionLabel, showMarketplaces = f
       </button>
       <div className="flex-1 flex flex-col p-6">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: style.accent }}>
+          <span className="text-xs font-bold uppercase tracking-[0.14em]" style={{ color: style.accent }}>
             {product.category}
           </span>
           {product.prescription && (
@@ -258,9 +323,37 @@ export function ProductCard({ product, onOpen, actionLabel, showMarketplaces = f
             {product.composition}
           </p>
         )}
+        {options && (
+          <div className="mt-4">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-60">{options.label}</p>
+            {options.pick ? (
+              <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label={`${product.name} ${options.label.toLowerCase()}`}>
+                {options.items.map((x, k) => (
+                  <button
+                    key={x}
+                    type="button"
+                    role="radio"
+                    aria-checked={k === picked}
+                    onClick={() => setPicked(k)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${k === picked ? 'bg-[rgb(var(--c-logo-navy))] border-[rgb(var(--c-logo-navy))] text-white' : 'border-brand-border text-brand-navy hover:border-[rgb(var(--c-logo-navy))]'}`}
+                  >
+                    {x}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {options.items.map((x) => (
+                  <li key={x} className="px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-sand text-brand-navy">{x}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
         <div className="mt-auto pt-6">
           {showMarketplaces && <MarketplaceLinks product={product} className="mb-6" />}
-          <button type="button" onClick={() => onOpen(product)} className="link-accent text-sm">
+          {marketplaceIcons && !showMarketplaces && <MarketplaceIcons product={product} className="mb-5" />}
+          <button type="button" onClick={open} className="link-accent text-sm">
             {actionLabel} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
@@ -282,10 +375,24 @@ export function ProductGrid({ children }) {
   );
 }
 
-export function EmptyState({ onReset }) {
+export function EmptyState({ onReset, comingSoon = '' }) {
   return (
-    <div className="rounded-2xl border border-dashed border-brand-border py-20 text-center">
-      <p className="font-display text-2xl text-brand-navy">No products match your search.</p>
+    <div className="rounded-2xl border border-dashed border-brand-border py-20 px-6 text-center">
+      <p className="font-display text-2xl text-brand-navy">
+        {comingSoon ? `Our ${comingSoon} products are coming soon.` : 'No products match your search.'}
+      </p>
+      {comingSoon && (contentData.comingSoon?.[comingSoon] || []).length > 0 && (
+        <ul className="mt-8 mx-auto max-w-2xl grid sm:grid-cols-2 gap-4 text-left">
+          {contentData.comingSoon[comingSoon].map((x) => (
+            <li key={x.name} className="rounded-2xl bg-white border border-brand-border px-5 py-4">
+              <span className="tag tag-neutral">Coming soon</span>
+              <p className="mt-2 font-display text-xl text-brand-navy">{x.name}</p>
+              <p className="mt-1 text-sm text-ink-60">{x.detail}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {comingSoon && <p className="mt-6 text-ink-60">For details, contact us at {contentData.site.email}.</p>}
       <button type="button" onClick={onReset} className="link-accent mt-5 text-sm">
         Clear filters
       </button>

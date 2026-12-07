@@ -44,24 +44,20 @@ export default function ContactUsPage() {
     { label: 'Office', value: contentData.site.address },
     { label: 'Email', value: contentData.site.email, href: `mailto:${contentData.site.email}` },
     { label: 'Office phone', value: contentData.site.phone, href: `tel:${contentData.site.phoneHref}` },
-    { label: 'Hours', value: 'Monday to Friday, 8:30 AM to 5:30 PM (GST)' },
   ];
 
   return (
     <div>
       <PageHeader eyebrow="Contact" title={<>Let&apos;s <em>talk</em>.</>}>
-        Tell us how we can help your healthcare brand grow across the GCC and Middle East.
+        Questions about our products, partnerships or careers? We would like to hear from you.
       </PageHeader>
 
       <section className="py-16 sm:py-24 bg-brand-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Details panel */}
-          <aside className="lg:col-span-5 bg-brand-navy text-brand-paper rounded-md p-8 sm:p-12 flex flex-col justify-between gap-12">
+          <aside className="lg:col-span-5 bg-brand-navy text-brand-paper rounded-3xl p-8 sm:p-12 flex flex-col gap-8">
             <div>
               <p className="eyebrow !text-brand-green">Dubai headquarters</p>
-              <p className="mt-6 font-display text-2xl sm:text-3xl leading-snug">
-                The link between international healthcare companies and the growing markets of the Middle East.
-              </p>
             </div>
             <dl className="border-t border-white/15">
               {details.map(({ label, value, href }) => (
@@ -82,14 +78,14 @@ export default function ContactUsPage() {
           {/* Form */}
           <div className="lg:col-span-7">
             <h2 className="display text-3xl sm:text-4xl">Send us a message</h2>
-            <p className="mt-3 text-ink-60">Fill out the form and our regional team will reply promptly.</p>
+            <p className="mt-3 text-ink-60">Fill out the form and our team will reply promptly.</p>
 
             {submitted ? (
               <div className="mt-10 border-t border-brand-navy pt-10 animate-fade-up">
                 <CheckCircle2 className="w-10 h-10 text-brand-green" />
                 <p className="mt-4 font-display text-3xl text-brand-navy">Message sent.</p>
                 <p className="mt-2 text-ink-80 max-w-md">
-                  Thank you for contacting Zyventa Biocare. We have received your message and will be in touch shortly.
+                  Thank you for contacting Zyventa. We have received your message and will be in touch shortly.
                 </p>
                 <button
                   type="button"
@@ -117,9 +113,9 @@ export default function ContactUsPage() {
                   <input type="tel" placeholder="+971 50 123 4567" value={formData.phone} onChange={update('phone')} className="field" />
                 </label>
                 <label>
-                  <span className="field-label">Enquiry type</span>
+                  <span className="field-label">Inquiry type</span>
                   <select value={formData.subject} onChange={update('subject')} className="field">
-                    <option value="General Inquiry">General enquiry</option>
+                    <option value="General Inquiry">General inquiry</option>
                     {contentData.partnerModels.map((m) => (
                       <option key={m.id} value={m.title}>{m.title}</option>
                     ))}
@@ -129,7 +125,7 @@ export default function ContactUsPage() {
                 </label>
                 <label className="sm:col-span-2">
                   <span className="field-label">Message *</span>
-                  <textarea required rows="5" placeholder="How can Zyventa Biocare help your organisation?" value={formData.message} onChange={update('message')} className="field" />
+                  <textarea required rows="5" placeholder="How can Zyventa help your organization?" value={formData.message} onChange={update('message')} className="field" />
                 </label>
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                 <div className="sm:col-span-2">
@@ -139,7 +135,7 @@ export default function ContactUsPage() {
                       <a href={fallbackMailto} className="font-bold underline">Email it to {contentData.site.email}</a> instead.
                     </p>
                   )}
-                  <button type="submit" disabled={sending} className="btn btn-solid disabled:opacity-60">
+                  <button type="submit" disabled={sending} className="btn btn-accent disabled:opacity-60">
                     {sending ? 'Sending…' : 'Send message'} <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -151,8 +147,8 @@ export default function ContactUsPage() {
 
       <section className="h-96 w-full bg-brand-sand">
         <iframe
-          title="Zyventa Biocare office location, Al Mamzar, Dubai"
-          src="https://maps.google.com/maps?q=Omniyat+Building+Al+Mamzar+Dubai&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          title="Zyventa office location, Al Mamzar, Dubai"
+          src="https://maps.google.com/maps?q=Al+Mamzar+Dubai&t=&z=14&ie=UTF8&iwloc=&output=embed"
           className="w-full h-full border-0 grayscale-[60%] sepia-[15%]"
           loading="lazy"
         ></iframe>

@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect, Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { ArrowDown, X } from 'lucide-react';
 import contentData from '@/data/zyventaContent.json';
 import ProductDetailModal from '@/components/ProductDetailModal';
 import HomeCta from '@/components/HomeCta';
-import { CountUp } from '@/components/Motion';
+import OfflineAvailability from '@/components/site/OfflineAvailability';
 import HeroSlideshow from '@/components/HeroSlideshow';
 import {
   SearchField, ChipGroup, ProductCard, ProductGrid, EmptyState,
@@ -19,11 +20,28 @@ const RX_OPTIONS = [
 ];
 
 export default function OurRangeProductsPage() {
+  return (
+    <Suspense fallback={null}>
+      <RangePage />
+    </Suspense>
+  );
+}
+
+function RangePage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [rxFilter, setRxFilter] = useState('All');
   const [activeProductModal, setActiveProductModal] = useState(null);
   const catalogueRef = useRef(null);
+
+  // Menu links like /our-range-products?category=Cardiovascular open with that therapy area selected.
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get('category');
+  useEffect(() => {
+    const valid = (contentData.categories || []).includes(categoryParam);
+    setSelectedCategory(valid ? categoryParam : 'All');
+    if (valid) setTimeout(() => catalogueRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
+  }, [categoryParam]);
 
   const { products } = contentData;
   const therapyAreas = (contentData.categories || []).filter((c) => c !== 'All');
@@ -57,11 +75,6 @@ export default function OurRangeProductsPage() {
     catalogueRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const stats = [
-    { value: contentData.stats[0]?.value || products.length, label: 'Products in portfolio' },
-    { value: therapyAreas.length, label: 'Therapy areas' },
-    { value: contentData.firstToMarket.regionFirsts.length, label: 'First-to-market launches' },
-  ];
 
   return (
     <div>
@@ -73,7 +86,7 @@ export default function OurRangeProductsPage() {
           aria-hidden="true"
           style={{
             background:
-              'radial-gradient(55% 70% at 88% 18%, rgb(var(--c-accent) / 0.16), transparent 62%), radial-gradient(45% 60% at 4% 100%, rgb(var(--c-plum) / 0.38), transparent 65%), linear-gradient(135deg, rgb(var(--c-navy)) 0%, rgb(var(--c-navy-dark)) 100%)',
+              'linear-gradient(90deg, rgb(var(--c-navy)) 0%, rgb(var(--c-navy)) 18%, rgb(30 66 172) 55%, rgb(62 114 208) 100%)',
           }}
         />
         <div
@@ -88,8 +101,8 @@ export default function OurRangeProductsPage() {
         />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <div className="lg:col-span-5 reveal">
-            <p className="eyebrow !text-brand-green">Product catalogue</p>
-            <h1 className="display !text-brand-paper mt-6 text-5xl sm:text-6xl xl:text-7xl">
+            <p className="eyebrow !text-brand-green">Product catalog</p>
+            <h1 className="display !text-brand-paper mt-6 text-4xl sm:text-5xl lg:text-[4rem]">
               Our <em>range</em> of products.
             </h1>
             <p className="mt-6 max-w-md text-lg text-brand-onDarkMuted leading-relaxed">
@@ -97,17 +110,9 @@ export default function OurRangeProductsPage() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <button type="button" onClick={() => pickArea('All')} className="btn btn-accent">
-                Browse catalogue <ArrowDown className="w-4 h-4" aria-hidden="true" />
+                Browse catalog <ArrowDown className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
-            <dl className="mt-12 grid grid-cols-3 max-w-md rounded-xl bg-white/[0.06] ring-1 ring-white/10 backdrop-blur-sm divide-x divide-white/10">
-              {stats.map((s) => (
-                <div key={s.label} className="px-4 py-4 first:pl-5">
-                  <dd className="font-display text-3xl sm:text-4xl leading-none text-brand-paper"><CountUp value={s.value} /></dd>
-                  <dt className="mt-2 text-[11px] leading-snug text-brand-onDarkMuted">{s.label}</dt>
-                </div>
-              ))}
-            </dl>
           </div>
           <div className="lg:col-span-7 reveal" style={{ animationDelay: '.15s' }}>
             <HeroSlideshow products={slideshowProducts} onOpen={setActiveProductModal} />
@@ -115,15 +120,14 @@ export default function OurRangeProductsPage() {
         </div>
       </section>
 
-      {/* Therapy areas */}
+      {/* Segments */}
       <section className="bg-brand-paper py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div>
-            <p className="eyebrow">Therapy areas</p>
-            <h2 className="display mt-4 text-3xl sm:text-4xl">Browse by <em>therapy area</em>.</h2>
+            <p className="eyebrow">Our segments</p>
           </div>
           <div className="mt-10">
-            <TherapyTiles categories={therapyAreas} products={products} value={selectedCategory} onChange={pickArea} />
+            <TherapyTiles categories={therapyAreas} products={products} value={selectedCategory} onChange={pickArea} showExtraSegments />
           </div>
         </div>
       </section>
@@ -148,8 +152,8 @@ export default function OurRangeProductsPage() {
               ))}
             </ol>
             <div className="mt-5 border-t-2 border-brand-green pt-4">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand-green">First generic entrant in the UAE</p>
-              <p className="mt-1 font-display text-xl text-brand-paper">{contentData.firstToMarket.firstGenerics.join(' and ')}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-brand-green">First generic entrant in the UAE</p>
+              <p className="mt-1 font-display text-xl text-brand-paper">{new Intl.ListFormat('en', { type: 'conjunction' }).format(contentData.firstToMarket.firstGenerics)}</p>
             </div>
           </div>
         </div>
@@ -172,7 +176,7 @@ export default function OurRangeProductsPage() {
                   className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold text-white"
                   style={{ background: therapyStyle(selectedCategory).accent }}
                 >
-                  {selectedCategory} <X className="w-3.5 h-3.5" aria-label="Clear therapy area" />
+                  {selectedCategory} <X className="w-3.5 h-3.5" aria-label="Clear segment" />
                 </button>
               )}
               <span>
@@ -195,15 +199,20 @@ export default function OurRangeProductsPage() {
                   product={product}
                   onOpen={setActiveProductModal}
                   actionLabel="View product"
+                  marketplaceIcons
                 />
               ))}
             </ProductGrid>
           ) : (
-            <EmptyState onReset={resetFilters} />
+            <EmptyState
+              onReset={resetFilters}
+              comingSoon={selectedCategory !== 'All' && !products.some((p) => p.category === selectedCategory) ? selectedCategory : ''}
+            />
           )}
         </div>
       </section>
 
+      <OfflineAvailability compact />
       <HomeCta />
 
       {activeProductModal && (

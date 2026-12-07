@@ -1,29 +1,8 @@
-'use client';
-
-import { useState } from 'react';
 import Link from 'next/link';
-import { Mail, MapPin, Phone, ArrowRight, CheckCircle2, Linkedin, Facebook, Instagram } from 'lucide-react';
+import { Mail, MapPin, Phone, Linkedin, Facebook, Instagram } from 'lucide-react';
 import contentData from '@/data/zyventaContent.json';
-import { submitEnquiry } from '@/lib/submitEnquiry';
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-  const [error, setError] = useState(false);
-
-  const handleSubscribe = async (e) => {
-    e.preventDefault();
-    if (!email) return;
-    setError(false);
-    const result = await submitEnquiry('newsletter', { email });
-    if (result.ok) {
-      setSubscribed(true);
-      setEmail('');
-    } else {
-      setError(true);
-    }
-  };
-
   return (
     <footer className="bg-brand-darkBlue text-white overflow-hidden">
       
@@ -33,18 +12,18 @@ export default function Footer() {
           
           {/* Brand Info & Address (Col 1 - 4 cols) */}
           <div className="lg:col-span-4 space-y-6">
-            <Link href="/" className="inline-block" aria-label="Zyventa Biocare Home">
+            <Link href="/" className="inline-block" aria-label="Zyventa Home">
               <img
-                src={contentData.site.logoWhite}
-                alt="Zyventa Biocare Drug Store LLC - Creating Healthy Tomorrow"
-                width={1200}
-                height={213}
+                src="/assets/logos/zyventa-biocare-logo-header-white.png"
+                alt="Zyventa Biocare - Creating Healthy Tomorrow"
+                width={1248}
+                height={210}
                 className="h-12 w-auto object-contain"
               />
             </Link>
 
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              {contentData.site.footerDescription}
+              A pharmaceutical company headquartered in Dubai, bringing trusted healthcare products to patients.
             </p>
 
             {/* Address & Contact */}
@@ -106,7 +85,7 @@ export default function Footer() {
           </div>
 
           {/* Navigation Columns (Col 2 - 8 cols) */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-10">
             
             {/* Column: Company */}
             <div>
@@ -120,12 +99,12 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="hover:text-brand-green transition-colors">
-                    Our Services
+                  <Link href="/about-us/what-we-do" className="hover:text-brand-green transition-colors">
+                    What We Do
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about-us" className="hover:text-brand-green transition-colors">
+                  <Link href="/about-us/our-foundation" className="hover:text-brand-green transition-colors">
                     Our Story
                   </Link>
                 </li>
@@ -145,7 +124,7 @@ export default function Footer() {
             {/* Column: Distribution & Products */}
             <div>
               <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green mb-5">
-                Distribution & Range
+                Products & Partners
               </h4>
               <ul className="space-y-3 text-sm text-slate-300">
                 <li>
@@ -155,81 +134,39 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link href="/online-store" className="hover:text-brand-green transition-colors">
-                    Online Store
+                    Shop Online
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#regulation" className="hover:text-brand-green transition-colors">
-                    Regulatory Affairs
+                  <Link href="/about-us/locations" className="hover:text-brand-green transition-colors">
+                    Our Facilities
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#marketing" className="hover:text-brand-green transition-colors">
-                    Strategic Marketing
+                  <Link href="/about-us/partners" className="hover:text-brand-green transition-colors">
+                    Our Partners
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services#business-development" className="hover:text-brand-green transition-colors">
-                    Business Development
+                  <Link href="/about-us/partnering" className="hover:text-brand-green transition-colors">
+                    Partner With Us
                   </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Column: Newsletter & Support */}
+            {/* Column: Updates */}
             <div>
               <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green mb-5">
-                Support & Updates
+                Updates
               </h4>
-              <ul className="space-y-3 text-sm text-slate-300 mb-6">
-                <li>
-                  <Link href="/faq" className="hover:text-brand-green transition-colors">
-                    FAQ
-                  </Link>
-                </li>
+              <ul className="space-y-3 text-sm text-slate-300">
                 <li>
                   <Link href="/blogs" className="hover:text-brand-green transition-colors">
                     Blog
                   </Link>
                 </li>
               </ul>
-
-              <div className="pt-2">
-                <p className="text-xs text-slate-300 mb-3">
-                  Signup our newsletter to get update information, news, insight or promotions.
-                </p>
-                {subscribed ? (
-                  <div className="flex items-center gap-2 text-xs text-brand-green font-medium">
-                    <CheckCircle2 className="w-4 h-4" />
-                    <span>Thank you for subscribing!</span>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubscribe} className="space-y-2">
-                    <div className="relative">
-                      <input
-                        type="email"
-                        required
-                        placeholder="Your email address"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="w-full pl-3 pr-10 py-2.5 rounded-md bg-white/5 border border-white/20 text-white placeholder:text-slate-400 text-xs focus:outline-none focus:border-brand-green"
-                      />
-                      <button
-                        type="submit"
-                        className="absolute right-1 top-1 bottom-1 px-2.5 rounded-md bg-brand-green text-brand-navy hover:bg-brand-accentGreen transition-colors flex items-center justify-center"
-                        aria-label="Subscribe"
-                      >
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                    {error && (
-                      <p role="alert" className="text-xs text-brand-green">
-                        Sign-up isn&apos;t available right now. Email {contentData.site.email} to join.
-                      </p>
-                    )}
-                  </form>
-                )}
-              </div>
             </div>
 
           </div>
@@ -244,12 +181,6 @@ export default function Footer() {
             © {new Date().getFullYear()} Zyventa Biocare. All rights reserved.
           </div>
           <div className="flex items-center gap-6">
-            <Link href="/faq" className="hover:text-white transition-colors">
-              Privacy & Compliance
-            </Link>
-            <Link href="/contact-us" className="hover:text-white transition-colors">
-              Terms of Distribution
-            </Link>
             <Link href="/contact-us" className="hover:text-white transition-colors">
               Contact Support
             </Link>

@@ -38,7 +38,7 @@ export default function Hero() {
           <div className="lg:min-h-[calc(min(76vw,70rem)*0.5628)] flex items-center">
             <div className="py-14 sm:py-20 lg:py-6 lg:max-w-[46%] reveal">
               <h1 className="display max-w-[26rem] sm:max-w-none lg:max-w-[26rem] text-[2.6rem] sm:text-6xl lg:text-[3rem]">
-                Your partner in creating a <em>healthier</em> tomorrow.
+                Your partner in creating <em>healthy</em> tomorrow.
               </h1>
               <p className="mt-7 max-w-[27rem] text-lg text-ink-80 leading-relaxed">
                 We connect global pharmaceutical and biotechnology companies with the patients who need them, from registration to the pharmacy shelf.
@@ -47,7 +47,7 @@ export default function Hero() {
                 <Link href="/contact-us" className="btn btn-accent">
                   Partner with us <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
-                <Link href="/services" className="link-accent">
+                <Link href="/about-us/what-we-do" className="link-accent">
                   See what we do <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -58,7 +58,7 @@ export default function Hero() {
         <div className="lg:hidden relative w-full aspect-[1672/941] overflow-hidden">
           <img
             src="/assets/images/hero-pharmacy-products.webp"
-            alt="Zyventa Biocare pain-care products on display in a Dubai pharmacy and distribution centre"
+            alt="Zyventa pain-care products on display in a Dubai pharmacy and distribution centre"
             width={1672}
             height={941}
             className="hero-fade-a absolute inset-0 h-full w-full object-cover"
@@ -107,7 +107,7 @@ export default function Hero() {
               playsInline
               preload="metadata"
               poster="/assets/images/connected-logistics-and-supply-chain-concept-table-tennis-ball-with-plane-trucks-train-and-ship-s-300x200.jpg"
-              aria-label="Zyventa Biocare company film"
+              aria-label="Zyventa company film"
               className="absolute inset-0 w-full h-full object-cover"
             >
               <source src={contentData.site.videoSrc} type="video/mp4" />

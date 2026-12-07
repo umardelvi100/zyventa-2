@@ -26,7 +26,7 @@ export default function TrackRecord() {
         <Reveal className="mt-6">
           <div className="border-t-2 border-brand-green pt-5 sm:max-w-[calc(50%-0.75rem)]">
             <p className="field-label">First generic entrant in the UAE</p>
-            <p className="font-display text-2xl text-brand-navy">{firstToMarket.firstGenerics.join(' and ')}</p>
+            <p className="font-display text-2xl text-brand-navy">{new Intl.ListFormat('en', { type: 'conjunction' }).format(firstToMarket.firstGenerics)}</p>
           </div>
         </Reveal>
       </div>

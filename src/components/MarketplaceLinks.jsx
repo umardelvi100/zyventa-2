@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 export const MARKETPLACES = [
   { key: 'amazon', name: 'Amazon', logo: '/assets/logos/marketplaces/amazon.svg', width: 120, height: 40 },
   { key: 'noon', name: 'noon', logo: '/assets/logos/marketplaces/noon.png', width: 288, height: 108 },
+  { key: 'trendyol', name: 'Trendyol', logo: '/assets/logos/marketplaces/trendyol.svg', width: 120, height: 40 },
 ];
 
 // Marketplaces named in the "Selected products also on" banner.
@@ -34,7 +35,7 @@ export default function MarketplaceLinks({ product, className = '' }) {
 
   return (
     <div className={className}>
-      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-60">Buy online</p>
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-60">Buy online</p>
       <div className="mt-2.5 space-y-3">
         {listings.map((listing) => (
           <div key={listing.label || 'default'} className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -49,7 +50,7 @@ export default function MarketplaceLinks({ product, className = '' }) {
                 rel="noopener noreferrer"
                 aria-label={`Buy ${product.name}${listing.label ? ` (${listing.label})` : ''} on ${m.name}`}
                 title={`Buy on ${m.name}`}
-                className="group/mk inline-flex items-center gap-2 h-11 pl-3.5 pr-3 rounded-lg border border-brand-border bg-white transition-all hover:border-brand-navy hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-green"
+                className="group/mk inline-flex items-center gap-2 h-11 pl-3.5 pr-3 rounded-lg border border-transparent bg-transparent transition-all hover:border-brand-navy hover:bg-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-green"
               >
                 <img src={m.logo} alt="" width={m.width} height={m.height} className="h-6 w-auto" />
                 <ArrowUpRight className="w-4 h-4 text-ink-60 transition-transform group-hover/mk:translate-x-0.5 group-hover/mk:-translate-y-0.5" aria-hidden="true" />

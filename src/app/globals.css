@@ -316,7 +316,7 @@ h1.font-heading, h2.font-heading, h3.font-heading {
   display: inline-block;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -391,3 +391,245 @@ h1.font-heading, h2.font-heading, h3.font-heading {
 @media (prefers-reduced-motion: reduce) {
   .hero-fade-a, .hero-fade-b { animation: none !important; }
 }
+
+/* ───────── Theme: Merck teal × Allergan warmth, with Zyventa logo accents ─────────
+   Merck: deep teal ink and a clean teal accent. Allergan: warm cream surfaces and an
+   elegant serif. Zyventa logo: orange for calls to action and a highlighted word,
+   logo navy for small details. Fonts are served locally (SIL Open Font License). */
+@font-face { font-family: 'Z Serif'; src: url('/fonts/sample/source-serif-4-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Z Serif'; src: url('/fonts/sample/source-serif-4-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Z Serif'; src: url('/fonts/sample/source-serif-4-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Z Sans'; src: url('/fonts/sample/inter-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Z Sans'; src: url('/fonts/sample/inter-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Z Sans'; src: url('/fonts/sample/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Z Sans'; src: url('/fonts/sample/inter-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --c-navy: 8 62 64;            /* deep teal ink (Merck) */
+  --c-navy-dark: 5 42 44;
+  --c-accent: 0 133 124;        /* Merck teal */
+  --c-accent-hover: 0 107 100;
+  --c-accent-text: 0 112 104;
+  --c-paper: 255 255 255;
+  --c-sand: 250 243 236;        /* Allergan warm cream */
+  --c-border: 234 225 215;
+  --c-ink: 24 36 48;
+  --c-ink-60: 92 104 112;
+  --c-ink-80: 52 64 74;
+  --c-on-dark-muted: 190 216 212;
+  --c-tag-rx-bg: 221 240 237;
+  --c-logo-orange: 243 146 0;   /* Zyventa logo orange */
+  --c-copper: 190 96 8;         /* logo orange, darkened for text on light */
+  --c-logo-navy: 30 45 110;     /* Zyventa logo navy */
+  --font-display: 'Z Serif', Georgia, 'Times New Roman', serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --btn-radius: 999px;
+}
+html, body { font-family: 'Z Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.display { line-height: 1.08; }
+.display em, .display i, .font-display em { color: rgb(var(--c-copper)); font-style: italic; }
+.bg-brand-navy .display em, .bg-brand-navy .font-display em, .on-dark em { color: rgb(var(--c-logo-orange)); }
+.font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; }
+h1.font-heading, h2.font-heading, h3.font-heading { font-weight: 400; }
+/* Calls to action carry the logo orange */
+.btn-green, .btn-accent { background: rgb(var(--c-logo-orange)); border-color: rgb(var(--c-logo-orange)); color: rgb(var(--c-navy-dark)); }
+.btn-green:hover, .btn-accent:hover { background: rgb(var(--c-copper)); border-color: rgb(var(--c-copper)); color: #fff; }
+.btn-solid { background: rgb(var(--c-accent)); border-color: rgb(var(--c-accent)); }
+.btn-solid:hover { background: rgb(var(--c-accent-hover)); border-color: rgb(var(--c-accent-hover)); }
+.eyebrow { font-family: 'Z Sans', sans-serif; letter-spacing: 0.16em; }
+.eyebrow::before { background: rgb(var(--c-logo-orange)); }
+.link-accent { border-bottom-color: rgb(var(--c-logo-orange)); }
+::selection { background: rgb(var(--c-accent) / 0.25); color: rgb(var(--c-navy-dark)); }
+.chip-active, .chip-active:hover { background: rgb(var(--c-accent)); border-color: rgb(var(--c-accent)); }
+/* Eyebrows on deep teal: light mint so they stay readable */
+.bg-brand-navy .eyebrow, .on-dark .eyebrow { color: rgb(var(--c-logo-orange)) !important; }
+
+/* ───────── Header font (as on amgen.com) and logo colours for text ─────────
+   Poppins for the top bar and dropdowns (served locally, SIL Open Font License).
+   Text takes the Zyventa logo colours: navy #03117C for headings and links,
+   orange #FC7400 for highlights (darkened where small text needs contrast).
+   Backgrounds keep the teal and cream theme. */
+@font-face { font-family: 'Z Nav'; src: url('/fonts/poppins/poppins-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Z Nav'; src: url('/fonts/poppins/poppins-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Z Nav'; src: url('/fonts/poppins/poppins-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+.font-nav { font-family: 'Z Nav', Poppins, 'Century Gothic', Helvetica, Arial, sans-serif; }
+
+:root {
+  --c-logo-navy: 3 17 124;      /* logo navy #03117C */
+  --c-logo-orange: 252 116 0;   /* logo orange #FC7400 */
+  --c-copper: 214 98 0;         /* logo orange for large text on light backgrounds */
+  --c-orange-text: 184 80 0;    /* logo orange for small text on light backgrounds */
+  --c-ink: 22 28 64;            /* body text: very dark logo navy */
+  --c-ink-80: 46 54 96;
+  --c-ink-60: 92 98 132;
+}
+/* Headings and navy text use the logo navy; navy backgrounds stay deep teal. */
+.display, h1.font-heading, h2.font-heading, h3.font-heading { color: rgb(var(--c-logo-navy)); }
+.text-brand-navy, .hover\:text-brand-navy:hover, .group:hover .group-hover\:text-brand-navy { color: rgb(var(--c-logo-navy)); }
+.font-display.text-brand-navy { color: rgb(var(--c-logo-navy)); }
+.link-accent { color: rgb(var(--c-logo-navy)); }
+.eyebrow { color: rgb(var(--c-orange-text)); }
+.display em, .display i, .font-display em { color: rgb(var(--c-copper)); }
+.bg-brand-navy .display, .bg-brand-navy .font-display { color: #fff; }
+.bg-brand-navy .display em, .bg-brand-navy .font-display em, .on-dark em { color: rgb(var(--c-logo-orange)); }
+.text-brand-blue { color: rgb(var(--c-orange-text)); }
+/* Small accents (numbers, ticks, icons) in logo orange */
+.text-brand-green { color: rgb(var(--c-orange-text)); }
+.bg-brand-navy .text-brand-green { color: rgb(var(--c-logo-orange)); }
+/* Dropdown panel: a deep, muted version of the logo navy (less bright) */
+:root { --c-menu: 20 28 70; }
+
+/* ───────── Deep blue replaces teal (matches the logo navy) ─────────
+   Dark sections, footer and accents move from teal to a deep blue drawn from the
+   Zyventa logo navy, so backgrounds, text and highlights sit in one family. */
+:root {
+  --c-navy: 11 29 86;           /* deep logo-navy blue for dark sections (#0B1D56) */
+  --c-navy-dark: 7 19 62;       /* footer and darkest bands (#07133E) */
+  --c-accent: 26 72 170;        /* medium blue accent for chips, small fills (#1A48AA) */
+  --c-accent-hover: 18 56 140;
+  --c-accent-text: 22 62 150;
+  --c-tag-rx-bg: 226 233 248;   /* pale blue for icon circles and Rx tags */
+  --c-on-dark-muted: 196 206 232;
+  --c-menu: 14 24 74;           /* dropdown panel, close to the dark sections */
+}
+/* One shade lighter blue */
+:root {
+  --c-navy: 18 42 112;          /* #122A70 */
+  --c-navy-dark: 11 29 86;      /* footer #0B1D56 */
+  --c-menu: 20 36 98;           /* dropdown panel */
+}
+/* Another shade lighter blue */
+:root {
+  --c-navy: 26 56 138;          /* #1A388A */
+  --c-navy-dark: 18 42 112;     /* footer #122A70 */
+  --c-menu: 24 48 122;          /* dropdown panel */
+}
+/* Text on the dark blue backgrounds is white (labels, numbers, eyebrows); the short
+   line before eyebrows stays orange. Tags on the blue fill use white text. */
+.bg-brand-navy .eyebrow, .bg-brand-darkBlue .eyebrow, footer .eyebrow, .on-dark .eyebrow,
+.bg-brand-navy .text-brand-green, .bg-brand-darkBlue .text-brand-green, footer .text-brand-green,
+.bg-brand-navy .\!text-brand-green, .bg-brand-darkBlue .\!text-brand-green, footer .\!text-brand-green,
+.bg-brand-navy .text-brand-blue, .bg-brand-darkBlue .text-brand-blue, footer .text-brand-blue { color: #fff !important; }
+.bg-brand-navy .eyebrow::before, .bg-brand-darkBlue .eyebrow::before { background: rgb(var(--c-logo-orange)); }
+.tag.bg-brand-green, .bg-brand-green.text-brand-darkBlue { color: #fff !important; }
+/* Another shade lighter blue */
+:root {
+  --c-navy: 34 70 162;          /* #2246A2 */
+  --c-navy-dark: 26 56 138;     /* footer #1A388A */
+  --c-menu: 30 62 148;          /* dropdown panel */
+  --c-accent: 38 98 200;        /* tags and chips stay distinct from the bands */
+  --c-accent-hover: 28 80 172;
+}
+.bg-brand-darkBlue .display em, .bg-brand-darkBlue .font-display em, footer em { color: rgb(var(--c-logo-orange)) !important; }
+/* Three shades lighter blue. On this brighter blue, highlighted words, small labels
+   and secondary text switch to white or near-white so everything stays readable. */
+:root {
+  --c-navy: 52 100 196;         /* #3464C4 */
+  --c-navy-dark: 44 86 180;     /* footer #2C56B4 */
+  --c-menu: 40 80 170;          /* dropdown panel */
+  --c-accent: 24 58 140;        /* tags and selected chips: deeper blue so they stand out */
+  --c-accent-hover: 18 46 116;
+  --c-on-dark-muted: 240 244 252;
+}
+.bg-brand-navy .display em, .bg-brand-navy .font-display em, .bg-brand-darkBlue .display em,
+.bg-brand-darkBlue .font-display em, .on-dark em, footer em { color: #fff !important; }
+/* Orange buttons: logo navy text (readable on orange) */
+.btn-green, .btn-accent { color: rgb(var(--c-logo-navy)); }
+.btn-green:hover, .btn-accent:hover { color: #fff; }
+/* Footer small print and other soft grey text on blue */
+footer .text-slate-400, footer .text-slate-500, footer .text-slate-300 { color: rgb(240 244 252) !important; }
+.bg-brand-navy .text-\[rgb\(var\(--c-logo-orange\)\)\] { color: #fff !important; }
+/* Another shade lighter blue */
+:root {
+  --c-navy: 62 114 208;         /* #3E72D0 */
+  --c-navy-dark: 52 100 196;    /* footer #3464C4 */
+  --c-menu: 48 94 186;          /* dropdown panel */
+}
+:root { --c-on-dark-muted: 255 255 255; }
+.tag-rx { color: rgb(var(--c-logo-navy)); }
+
+/* ───────── Final colour: the logo's own navy blue (#03117C) ─────────
+   Set on <html data-blue="logo"> in layout.js. On this blue the logo orange reads
+   well, so labels and highlighted words on blue are orange. */
+html[data-blue="logo"] {
+  --c-navy: 3 17 124;           /* logo navy #03117C */
+  --c-navy-dark: 2 12 92;       /* footer #020C5C */
+  --c-menu: 6 20 110;
+  --c-accent: 38 98 200;
+  --c-accent-hover: 28 80 172;
+  --c-on-dark-muted: 214 220 242;
+}
+html[data-blue="logo"] .bg-brand-navy .eyebrow, html[data-blue="logo"] .bg-brand-darkBlue .eyebrow,
+html[data-blue="logo"] footer .eyebrow, html[data-blue="logo"] .on-dark .eyebrow,
+html[data-blue="logo"] .bg-brand-navy .text-brand-green, html[data-blue="logo"] .bg-brand-darkBlue .text-brand-green,
+html[data-blue="logo"] footer .text-brand-green,
+html[data-blue="logo"] .bg-brand-navy .\!text-brand-green, html[data-blue="logo"] .bg-brand-darkBlue .\!text-brand-green,
+html[data-blue="logo"] footer .\!text-brand-green,
+html[data-blue="logo"] .bg-brand-navy .text-\[rgb\(var\(--c-logo-orange\)\)\] { color: rgb(var(--c-logo-orange)) !important; }
+html[data-blue="logo"] .bg-brand-navy .display em, html[data-blue="logo"] .bg-brand-navy .font-display em,
+html[data-blue="logo"] .bg-brand-darkBlue .display em, html[data-blue="logo"] .bg-brand-darkBlue .font-display em,
+html[data-blue="logo"] .on-dark em, html[data-blue="logo"] footer em { color: rgb(var(--c-logo-orange)) !important; }
+html[data-blue="logo"] h1 em.\!text-white { color: #fff !important; }
+html[data-blue="logo"] .bg-brand-navy h1.display em.\!text-white { color: #fff !important; }
+
+/* ───────── Blue sections shade from logo navy (left) to lighter blue (right) ─────────
+   Same fade as the Products page top. Text that sits on the lighter right side stays
+   white; orange is kept for eyebrows and highlights on the dark left side. */
+:root { --grad-blue: linear-gradient(90deg, rgb(var(--c-navy)) 0%, rgb(var(--c-navy)) 18%, rgb(30 66 172) 55%, rgb(62 114 208) 100%); }
+section.bg-brand-navy, section.bg-brand-darkBlue, header.bg-brand-navy, aside.bg-brand-navy,
+div.rounded-3xl.bg-brand-navy, div.rounded-md.bg-brand-navy, footer.bg-brand-darkBlue { background-image: var(--grad-blue); }
+/* Small orange text that can fall on the lighter side becomes white */
+section.bg-brand-navy .text-brand-green:not(.eyebrow), section.bg-brand-darkBlue .text-brand-green:not(.eyebrow),
+footer .text-brand-green, footer .\!text-brand-green,
+section.bg-brand-darkBlue .\!text-brand-green:not(.eyebrow) { color: #fff !important; }
+html[data-blue="logo"] footer .text-brand-green, html[data-blue="logo"] footer .\!text-brand-green,
+html[data-blue="logo"] section.bg-brand-navy .text-brand-green:not(.eyebrow),
+html[data-blue="logo"] section.bg-brand-darkBlue .text-brand-green:not(.eyebrow) { color: #fff !important; }
+/* Highlighted words on the shaded blue: a lighter tint of the logo orange, readable across the fade */
+html[data-blue="logo"] section.bg-brand-navy .display em, html[data-blue="logo"] section.bg-brand-navy .font-display em,
+html[data-blue="logo"] section.bg-brand-darkBlue .display em, html[data-blue="logo"] section.bg-brand-darkBlue .font-display em { color: rgb(255 170 90) !important; }
+html[data-blue="logo"] .bg-brand-navy h1.display em.\!text-white { color: #fff !important; }
+html[data-blue="logo"] footer.bg-brand-darkBlue .text-brand-green,
+html[data-blue="logo"] section.bg-brand-darkBlue .text-brand-green:not(.eyebrow),
+html[data-blue="logo"] section.bg-brand-navy.bg-brand-navy .text-brand-green:not(.eyebrow) { color: #fff !important; }
+
+/* ───────── One shade lighter than the logo navy (27 Nov) ─────────
+   Blue backgrounds only: headings and text keep the exact logo navy (--c-logo-navy).
+   To go back to the logo navy, delete this block. */
+html[data-blue="logo"] {
+  --c-navy: 9 28 149;           /* #091C95 */
+  --c-navy-dark: 6 20 112;      /* footer #061470 */
+  --c-menu: 8 24 132;           /* dropdown panel */
+}
+
+/* Our story milestone switcher: a soft fade-and-rise when the year changes. */
+.ms-fade { animation: ms-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ms-fade-delay { animation-delay: 0.12s; }
+@keyframes ms-fade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-fade { animation: none; }
+}
+
+/* Home hero text rises in softly on load. */
+.hero-rise { animation: hero-rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-rise { animation: none; } }
+
+/* Inter for every heading and display line (replaces the serif). */
+:root, html[data-blue="logo"] {
+  --font-display: 'Z Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.025em;
+}
+.display { font-weight: 600; letter-spacing: -0.025em; }
+.font-display { font-weight: 600; letter-spacing: -0.02em; }
+.display em, .display i, .font-display em { font-style: normal; }
+
+/* Home hero honeycomb: a very slow drift. One full tile per cycle, so the loop is seamless. */
+.hex-drift { animation: hex-drift 24s linear infinite; }
+@keyframes hex-drift { from { background-position: 0 0; } to { background-position: 56px -97px; } }
+@media (prefers-reduced-motion: reduce) { .hex-drift { animation: none; } }

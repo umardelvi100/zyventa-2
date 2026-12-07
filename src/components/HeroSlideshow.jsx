@@ -9,7 +9,7 @@ const SLIDE_MS = 900;
 const EASE = 'cubic-bezier(0.7, 0, 0.2, 1)';
 // Tallest the photo frame ever gets. Wide photos use the full width; squarer
 // photos get a narrower frame at this same height instead of a taller one.
-const STAGE_MAX_REM = 27;
+const STAGE_MAX_REM = 31; // 15% larger (was 27)
 
 // Frame size for a photo shape: its own ratio, capped to STAGE_MAX_REM tall.
 const frameFor = (ratio) => ({
@@ -183,7 +183,7 @@ export default function HeroSlideshow({ products, onOpen }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Featured products"
-      className="mx-auto w-full max-w-[34rem]"
+      className="mx-auto w-full max-w-[39rem]"
       onKeyDown={onKeyDown}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -240,7 +240,7 @@ export default function HeroSlideshow({ products, onOpen }) {
         {highlights.length > 0 && (
           <span ref={tagsEl} className="pointer-events-none absolute top-4 left-4 z-20 flex flex-wrap items-center gap-1.5">
             {highlights.map((h) => (
-              <span key={h} className={`tag ${h === 'Zyventa Biocare brand' ? 'bg-brand-navy text-brand-paper' : 'bg-brand-green text-brand-darkBlue'}`}>{h}</span>
+              <span key={h} className={`tag ${h === 'Zyventa brand' ? 'bg-brand-navy text-brand-paper' : 'bg-brand-green text-brand-darkBlue'}`}>{h}</span>
             ))}
           </span>
         )}
@@ -250,7 +250,7 @@ export default function HeroSlideshow({ products, onOpen }) {
           className="pointer-events-none absolute left-4 bottom-4 z-20 max-w-[calc(100%-2rem)] rounded-2xl bg-white/90 backdrop-blur px-4 py-2.5 shadow-lg"
           aria-live={playing ? 'off' : 'polite'}
         >
-          <span className="block text-[10px] font-bold uppercase tracking-[0.16em] leading-none text-ink-60 truncate">{current.category}</span>
+          <span className="block text-xs font-bold uppercase tracking-[0.16em] leading-none text-ink-60 truncate">{current.category}</span>
           <span className="mt-1.5 flex items-center gap-1.5 font-display text-lg leading-none text-brand-navy">
             <span className="truncate">{current.name}</span>
             <ArrowUpRight className="w-4 h-4 shrink-0 text-brand-navy/50" aria-hidden="true" />

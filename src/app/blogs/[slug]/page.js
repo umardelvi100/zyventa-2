@@ -11,7 +11,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }) {
   const blog = contentData.blogs.find((b) => b.slug === params.slug);
-  return blog ? { title: `${blog.title} - Zyventa Biocare`, description: blog.excerpt } : {};
+  return blog ? { title: `${blog.title} - Zyventa`, description: blog.excerpt } : {};
 }
 
 export default function SingleBlogPage({ params }) {
@@ -44,7 +44,7 @@ export default function SingleBlogPage({ params }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="aspect-[21/9] rounded-md overflow-hidden bg-brand-sand">
             <img
-              src="/assets/images/connected-logistics-and-supply-chain-concept-table-tennis-ball-with-plane-trucks-train-and-ship-s-300x200.jpg"
+              src="/assets/images/blog-pharmacy-online.webp"
               alt=""
               className="w-full h-full object-cover"
             />
@@ -62,19 +62,19 @@ export default function SingleBlogPage({ params }) {
             &ldquo;We serve as a link between international healthcare companies and GCC and the growing markets of the Middle East.&rdquo;
           </blockquote>
 
-          <h2 className="display text-3xl pt-4">Zyventa Biocare, the medicine distributor and online seller</h2>
+          <h2 className="display text-3xl pt-4">Zyventa, bringing healthcare products to pharmacies and online</h2>
           <p>
-            At Zyventa Biocare, we pride ourselves on our comprehensive approach to establishing and enhancing brand presence within the region&apos;s dynamic healthcare landscape. Our dedicated team oversees every phase and process necessary to cultivate a strong brand identity and market presence.
+            At Zyventa, we pride ourselves on our comprehensive approach to establishing and enhancing brand presence within the region&apos;s dynamic healthcare landscape. Our dedicated team oversees every phase and process necessary to cultivate a strong brand identity and market presence.
           </p>
         </div>
       </article>
 
       <HomeCta
         eyebrow="Partner with us"
-        title="Looking to expand your pharmaceutical brand?"
+        title="Would you like to work with Zyventa?"
         accent="Let's talk."
-        primary={{ href: '/contact-us', label: 'Contact us' }}
-        secondary={{ href: '/services', label: 'Our services' }}
+        primary={{ href: '/about-us/partnering', label: 'Partner with us' }}
+        secondary={{ href: '/our-range-products', label: 'Our products' }}
       />
     </div>
   );

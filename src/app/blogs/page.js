@@ -5,19 +5,19 @@ import PageHeader from '@/components/PageHeader';
 import { Reveal } from '@/components/Motion';
 
 export const metadata = {
-  title: 'Blog - Zyventa Biocare',
-  description: 'Stay updated with pharmaceutical distribution insights, healthcare regulations, and regional market trends from Zyventa Biocare.',
+  title: 'Blog - Zyventa',
+  description: 'Notes from the Zyventa team on healthcare products, regulation and healthcare markets across the GCC and MENA.',
 };
 
-const COVER = '/assets/images/connected-logistics-and-supply-chain-concept-table-tennis-ball-with-plane-trucks-train-and-ship-s-300x200.jpg';
+const COVER = '/assets/images/blog-pharmacy-online.webp';
 
 export default function BlogsPage() {
   const [featured, ...rest] = contentData.blogs;
 
   return (
     <div>
-      <PageHeader eyebrow="Blog" title={<>Notes on healthcare in the <em>region</em>.</>}>
-        Distribution, regulation and market trends across the GCC, Middle East and North Africa.
+      <PageHeader eyebrow="Blog" title={<>Notes on <em>healthcare</em>.</>}>
+        Insights on healthcare products, regulation and healthcare markets from the Zyventa team.
       </PageHeader>
 
       <section className="py-16 sm:py-24 bg-brand-paper">
@@ -25,7 +25,7 @@ export default function BlogsPage() {
           {/* Featured article */}
           {featured && (
             <Reveal as="article" className="group grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-              <Link href={`/blogs/${featured.slug}`} className="lg:col-span-7 block aspect-[16/10] rounded-md overflow-hidden bg-brand-sand">
+              <Link href={`/blogs/${featured.slug}`} aria-label={featured.title} tabIndex={-1} className="lg:col-span-7 block aspect-[16/10] rounded-md overflow-hidden bg-brand-sand">
                 <img src={COVER} alt="" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </Link>
               <div className="lg:col-span-5">

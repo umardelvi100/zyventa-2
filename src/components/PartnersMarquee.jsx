@@ -26,7 +26,7 @@ export default function PartnersMarquee() {
                 />
               </span>
               {partner.country && (
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-60">{partner.country}</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-60">{partner.country}</span>
               )}
             </li>
           ))}

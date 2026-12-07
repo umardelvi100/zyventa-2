@@ -53,36 +53,50 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Counts a number up from zero the first time it scrolls into view.
-export function CountUp({ value, duration = 1400, className = '' }) {
+// `delay` (ms) holds it at zero until that long after the page opened, so a
+// counter that is on screen straight away starts after a short pause; one the
+// visitor scrolls to later starts as soon as it appears.
+export function CountUp({ value, duration = 1400, delay = 0, className = '' }) {
   const ref = useRef(null);
   const inView = useInView(ref);
+  const openedAt = useRef(0);
   const target = parseFloat(String(value).replace(/[^\d.]/g, '')) || 0;
   const pad = /^0\d/.test(String(value)) ? String(value).length : 0;
+  const prefix = String(value).match(/^[^\d]*/)[0]; // keeps a leading "+" as in "+46"
+
   const [current, setCurrent] = useState(target);
 
   // Reset to zero before first paint so on-screen counters don't flash the final value.
   useIsoLayoutEffect(() => {
+    openedAt.current = performance.now();
     setCurrent(0);
   }, []);
 
   useEffect(() => {
     if (!inView) return;
     let frame;
-    const start = performance.now();
+    let start;
     const tick = (now) => {
+      if (start === undefined) start = now;
       const t = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - t, 3);
       setCurrent(Math.round(target * eased));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, target, duration]);
+    const wait = Math.max(0, openedAt.current + delay - performance.now());
+    const timer = setTimeout(() => {
+      frame = requestAnimationFrame(tick);
+    }, wait);
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
+  }, [inView, target, duration, delay]);
 
   const shown = pad ? String(current).padStart(pad, '0') : current;
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>
-      {shown}
+      {prefix}{shown}
     </span>
   );
 }

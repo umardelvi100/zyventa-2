@@ -1,8 +1,10 @@
 {
+  "therapyAreaCount": 9,
+  "comingSoonSegments": [],
   "site": {
     "name": "Zyventa Biocare",
     "tagline": "CREATING A HEALTHY TOMORROW",
-    "heroHeadline": "Zyventa Biocare: Your MENA healthcare bridge!",
+    "heroHeadline": "Zyventa: Your MENA healthcare bridge!",
     "heroSubheadline": "We provide world-class support to those who want to enter the most promising markets of Middle East & North Africa, with the help of the most dynamic management team. We recognize that our team is what makes us who we are.",
     "videoSrc": "/assets/videos/Zyventa-Promo-Landscape-V3.mp4",
     "logo": "/assets/logos/zyventa-biocare-logo.png",
@@ -10,11 +12,11 @@
     "email": "contact@zyventa.com",
     "phone": "+971 4 269 7366",
     "phoneHref": "+97142697366",
-    "address": "Office No. 323, 3rd Floor, Al Rehan Block, Omniyat Building, Al Mamzar, Dubai, UAE",
-    "aboutText": "Zyventa Biocare was founded to serve as a link between international healthcare companies and the growing markets of Arabian Gulf and the Middle East. Zyventa Biocare bridges access gaps by partnering with global pharmaceutical and biotechnology companies to deploy and commercialize new pharmaceutical, biologics, and other healthcare solutions in the Middle East and North Africa (MENA) markets.",
-    "aboutSubtext": "At Zyventa Biocare, we pride ourselves on our comprehensive approach to establishing and enhancing brand presence within the region's dynamic healthcare landscape. Our dedicated team oversees every phase and process necessary to cultivate a strong brand identity and market presence. With meticulous attention to detail, we integrate five essential divisions: Business Development, Regulation, Marketing, Sales and Distribution.",
-    "mission": "To be the preferred regional partner for pharma companies entering MENA, and to develop our own branded products that improve patients’ health and quality of life.",
-    "vision": "A specialty firm introducing innovative products that meet unmet medical needs across MENA.",
+    "address": "Al Mamzar, Dubai, UAE",
+    "aboutText": "Zyventa was founded to serve as a link between international healthcare companies and the growing markets of Arabian Gulf and the Middle East. Zyventa bridges access gaps by partnering with global pharmaceutical and biotechnology companies to deploy and commercialize new pharmaceutical, biologics, and other healthcare solutions in the Middle East and North Africa (MENA) markets.",
+    "aboutSubtext": "At Zyventa, we pride ourselves on our comprehensive approach to establishing and enhancing brand presence within the region's dynamic healthcare landscape. Our dedicated team oversees every phase and process necessary to cultivate a strong brand identity and market presence. With meticulous attention to detail, we integrate five essential divisions: Business Development, Regulation, Marketing, Sales and Distribution.",
+    "mission": "To be the partner of choice for innovative global pharmaceutical companies and regional healthcare distributors seeking growth in MENA, by developing, commercializing, and delivering trusted healthcare brands that advance patient well-being, improve quality of life, and create sustainable value for our partners, customers, and shareholders.",
+    "vision": "To be a renowned pharmaceutical company that improves patient outcomes across the region by delivering high-quality, innovative healthcare solutions that enhance patient adherence, address unmet medical needs, and enable effective, accessible, and sustainable treatment.",
     "footerDescription": "We serve as a link between international healthcare companies and GCC and the growing markets of the Middle East.",
     "markets": {
       "headquarters": "UAE (Dubai)",
@@ -29,7 +31,7 @@
   },
   "stats": [
     {
-      "value": "46",
+      "value": "29",
       "suffix": "",
       "label": "Products",
       "description": "Up from 6 products in FY 2022"
@@ -98,7 +100,7 @@
       "id": "sales",
       "name": "Sales",
       "title": "Medical Sales & Field Execution",
-      "description": "Medical sales teams that connect your brand with physicians, health centres, hospitals and pharmacies.",
+      "description": "Medical sales teams that connect your brand with physicians, health centers, hospitals and pharmacies.",
       "points": [
         "Specialized medical representatives covering major therapeutic areas",
         "Direct hospital and primary healthcare center detailing",
@@ -114,7 +116,7 @@
       "description": "Distribution of pharmaceuticals, nutraceuticals and OTC products to hospitals and pharmacies.",
       "points": [
         "Full coverage of UAE and GCC pharmacy chains and independent retailers",
-        "Direct-to-hospital and government tenders fulfillment",
+        "Direct-to-hospital supply and government tender fulfillment",
         "Robust stock availability and reliable order delivery"
       ],
       "image": "/assets/images/recreated/services-distribution.jpg"
@@ -172,11 +174,6 @@
       "name": "Pharmaline International",
       "logo": "/assets/logos/partners/pharmaline-international.png",
       "country": "Saudi Arabia"
-    },
-    {
-      "name": "Vista Pharma",
-      "logo": "/assets/logos/partners/vista-pharma.png",
-      "country": "Oman"
     },
     {
       "name": "Al Hashar Pharmacy",
@@ -259,11 +256,6 @@
       "country": "India"
     },
     {
-      "name": "Vetprom",
-      "logo": "/assets/logos/partners/vetprom.png",
-      "country": "Bulgaria"
-    },
-    {
       "name": "Menapharm Consulting",
       "logo": "/assets/logos/partners/menapharm-consulting.png",
       "country": "Europe"
@@ -282,13 +274,29 @@
       "name": "Ultra Pharma",
       "logo": "/assets/logos/partners/ultra-pharma.png",
       "country": "Saudi Arabia"
+    },
+    {
+      "name": "SAMCO Global Trading",
+      "logo": "/assets/logos/partners/samco-global-trading.png",
+      "country": "India",
+      "tagline": "Partner in Health and Wellness"
+    },
+    {
+      "name": "Ophira",
+      "logo": "/assets/logos/partners/ophira.png",
+      "country": "Saudi Arabia"
+    },
+    {
+      "name": "Miras Pharma",
+      "logo": "/assets/logos/partners/miras-pharma.png",
+      "country": "UAE"
     }
   ],
   "journey": [
     {
       "year": "Founding Vision",
       "title": "The MENA Healthcare Link",
-      "description": "Zyventa Biocare was established to serve as a vital link between international healthcare companies and the burgeoning markets of the Arabian Gulf and Middle East."
+      "description": "Zyventa was established to serve as a vital link between international healthcare companies and the burgeoning markets of the Arabian Gulf and Middle East."
     },
     {
       "year": "Division Expansion",
@@ -328,7 +336,82 @@
       "prescription": "Prescription (Rx)",
       "closingLine": "Two complementary actions. One convenient tablet.",
       "image": "/assets/images/zyvenkar-5-20mg.jpg",
-      "images": [{"label": "5/20 mg", "src": "/assets/images/zyvenkar-5-20mg.jpg"}, {"label": "5/40 mg", "src": "/assets/images/zyvenkar-5-40mg.jpg"}, {"label": "10/20 mg", "src": "/assets/images/zyvenkar-10-20mg.jpg"}, {"label": "10/40 mg", "src": "/assets/images/zyvenkar-10-40mg.jpg"}],
+      "images": [
+        {
+          "label": "5/20 mg",
+          "src": "/assets/images/zyvenkar-5-20mg.jpg"
+        },
+        {
+          "label": "5/40 mg",
+          "src": "/assets/images/zyvenkar-5-40mg.jpg"
+        },
+        {
+          "label": "10/20 mg",
+          "src": "/assets/images/zyvenkar-10-20mg.jpg"
+        },
+        {
+          "label": "10/40 mg",
+          "src": "/assets/images/zyvenkar-10-40mg.jpg"
+        }
+      ],
+      "therapy": "Therapy - Cardiovascular",
+      "isStore": false
+    },
+    {
+      "id": "zybitel",
+      "name": "Zybitel",
+      "tagline": "Dual-action BP control, once daily",
+      "composition": "Telmisartan + Amlodipine",
+      "description": "Experience the convenience of two antihypertensive agents in one tablet with Zybitel. Combining Telmisartan and Amlodipine, Zybitel provides complementary action to support effective blood-pressure control in patients who require combination therapy.",
+      "packSize": "28 tablets (4 × 7)",
+      "availableStrengths": "80/5 mg, 80/10 mg",
+      "category": "Cardiovascular",
+      "rawCategory": "Cardiovascular",
+      "features": "1. Fixed-dose combination of Telmisartan + Amlodipine\n2. Dual-mechanism antihypertensive therapy\n3. Available in 80/5 mg and 80/10 mg strengths\n4. Metabolically neutral safe in diabetes patients\n5. Convenient single-tablet combination\n6. Suitable for individualized hypertension management",
+      "usage": "Zybitel should be taken exactly as prescribed by a healthcare professional.\n\nTelmisartan/Amlodipine combination tablets are generally administered once daily, with or without food. The dose should be individualized according to the patient's blood-pressure response, previous therapy and clinical condition.",
+      "isRx": true,
+      "prescription": "Prescription (Rx)",
+      "closingLine": "Dual-action cardiovascular support in one convenient dose.",
+      "image": "/assets/images/zybitel-80-5mg.jpg",
+      "images": [
+        {
+          "label": "80/5 mg",
+          "src": "/assets/images/zybitel-80-5mg.jpg"
+        },
+        {
+          "label": "80/10 mg",
+          "src": "/assets/images/zybitel-80-10mg.jpg"
+        }
+      ],
+      "therapy": "Therapy - Cardiovascular",
+      "isStore": false
+    },
+    {
+      "id": "telmijub",
+      "name": "Telmijub",
+      "tagline": "Daily heart shield",
+      "composition": "Telmisartan",
+      "description": "Experience dependable blood-pressure management with Telmijub. Formulated with Telmisartan, this once-daily tablet helps relax blood vessels and support effective, long-term control of hypertension in a simple and convenient format.",
+      "packSize": "30 tablets",
+      "availableStrengths": "40 mg, 80 mg",
+      "category": "Cardiovascular",
+      "rawCategory": "Cardiovascular",
+      "features": "1. Contains Telmisartan\n2. Angiotensin II receptor blocker (ARB)\n3. Helps manage high blood pressure\n4. Available in 40 mg and 80 mg strengths\n5. Convenient oral tablet formulation\n6. 30-tablet pack",
+      "usage": "Telmijub should be taken exactly as prescribed by a healthcare professional.\n\nFor hypertension, the commonly effective Telmisartan dose is 40 mg once daily. In patients whose blood pressure is not adequately controlled, the dose may be increased to 80 mg once daily, depending on clinical response and medical advice.",
+      "isRx": true,
+      "prescription": "Prescription (Rx)",
+      "closingLine": "Simple once-daily support for long-term blood-pressure control.",
+      "image": "/assets/images/telmijub-40mg.jpg",
+      "images": [
+        {
+          "label": "40 mg",
+          "src": "/assets/images/telmijub-40mg.jpg"
+        },
+        {
+          "label": "80 mg",
+          "src": "/assets/images/telmijub-80mg.jpg"
+        }
+      ],
       "therapy": "Therapy - Cardiovascular",
       "isStore": false
     },
@@ -340,7 +423,7 @@
       "description": "Discover dependable support for depression management with Desvenzyl Extended-Release Tablets. Designed for sustained release, Desvenzyl offers convenient once-daily therapy to support mood and emotional well-being in adults with major depressive disorder.",
       "packSize": "30 extended-release tablets",
       "availableStrengths": "50 mg, 100 mg",
-      "category": "CNS & Neurology",
+      "category": "CNS",
       "rawCategory": "CNS",
       "features": "1. Desvenlafaxine extended-release formulation\n2. Available in 50 mg and 100 mg strengths\n3. Convenient once-daily dosing, as prescribed\n4. Designed for sustained release of the active ingredient",
       "usage": "Desvenzyl should be taken exactly as prescribed by a healthcare professional.\n\nExtended-release tablets should generally be swallowed whole and should not be crushed, chewed, or divided unless specifically advised by a healthcare professional.",
@@ -348,8 +431,17 @@
       "prescription": "Prescription (Rx)",
       "closingLine": "Reliable extended-release therapy for everyday treatment continuity.",
       "image": "/assets/images/desvenzyl-50mg.jpg",
-      "images": [{"label": "50 mg", "src": "/assets/images/desvenzyl-50mg.jpg"}, {"label": "100 mg", "src": "/assets/images/desvenzyl-100mg.jpg"}],
-      "therapy": "Therapy - CNS & Neurology",
+      "images": [
+        {
+          "label": "50 mg",
+          "src": "/assets/images/desvenzyl-50mg.jpg"
+        },
+        {
+          "label": "100 mg",
+          "src": "/assets/images/desvenzyl-100mg.jpg"
+        }
+      ],
+      "therapy": "Therapy - CNS",
       "isStore": false
     },
     {
@@ -360,7 +452,7 @@
       "description": "Experience focused seizure-management support with Lacolep Film-Coated Tablets. Formulated with Lacosamide for precise dosing, Lacolep provides a convenient and reliable option for individualized antiepileptic therapy.",
       "packSize": "28 film-coated tablets",
       "availableStrengths": "50 mg, 100 mg",
-      "category": "CNS & Neurology",
+      "category": "CNS",
       "rawCategory": "CNS",
       "features": "1. Lacosamide anticonvulsant therapy\n2. Available in 50 mg and 100 mg strengths\n3. Film-coated tablets\n4. Precise and convenient oral dosing\n5. Suitable for use as part of an individualized epilepsy-management regimen",
       "usage": "Lacolep should be taken exactly as prescribed by a healthcare professional. The dosage and frequency of administration depend on factors such as the patient's age, clinical condition, response to treatment, and whether Lacosamide is being used alone or alongside other antiepileptic medicines.",
@@ -368,9 +460,73 @@
       "prescription": "Prescription (Rx)",
       "closingLine": "Precision dosing to support confident seizure management.",
       "image": "/assets/images/lacolep-50mg.jpg",
-      "images": [{"label": "50 mg", "src": "/assets/images/lacolep-50mg.jpg"}, {"label": "100 mg", "src": "/assets/images/lacolep-100mg.jpg"}],
-      "therapy": "Therapy - CNS & Neurology",
+      "images": [
+        {
+          "label": "50 mg",
+          "src": "/assets/images/lacolep-50mg.jpg"
+        },
+        {
+          "label": "100 mg",
+          "src": "/assets/images/lacolep-100mg.jpg"
+        }
+      ],
+      "therapy": "Therapy - CNS",
       "isStore": false
+    },
+    {
+      "id": "troximetacin-gel",
+      "name": "Troximetacin Gel",
+      "tagline": "Feel light and liberated",
+      "composition": "Indomethacin + Troxerutin",
+      "description": "Experience targeted relief with Troximetacin Gel, a dual-action topical formula combining Indomethacin and Troxerutin. Designed for joint and muscle discomfort, it helps relieve pain, inflammation and localized swelling where you need it most.",
+      "packSize": "40 g gel",
+      "availableStrengths": "",
+      "category": "Orthopedic",
+      "rawCategory": "Ortho",
+      "features": "1. Dual-action combination of Indomethacin and Troxerutin\n2. Helps relieve localized pain and inflammation\n3. Helps reduce swelling\n4. Designed for targeted topical application\n5. Suitable for musculoskeletal and orthopedic care",
+      "usage": "Apply a suitable amount of Troximetacin Gel to the affected area and gently massage into the skin, according to the product leaflet or as directed by a healthcare professional.\n\nWash hands after application unless the hands are the area being treated.",
+      "isRx": false,
+      "prescription": "",
+      "closingLine": "Targeted relief that goes straight to the area of discomfort.",
+      "image": "/assets/images/troximetacin-gel.jpg",
+      "therapy": "Therapy - Orthopedic",
+      "isStore": true,
+      "marketplaces": [
+        {
+          "amazon": "https://www.amazon.ae/dp/B0DHFBB1PH",
+          "noon": "https://www.noon.com/uae-en/product/ZB1CDBA39356435B4D560Z/p/?o=ff932a2286c830fc"
+        }
+      ]
+    },
+    {
+      "id": "zynatis",
+      "name": "Zynatis",
+      "tagline": "Precision pain relief",
+      "composition": "Lidocaine",
+      "description": "Discover focused local pain relief with Zynatis Lidocaine 4% Patch. Designed to deliver Lidocaine directly to the affected area, Zynatis helps temporarily numb localized discomfort in a clean, convenient patch format that can be worn for up to 12 hours.",
+      "packSize": "5-patch and 10-patch packs · Patch size: 10 × 14 cm",
+      "availableStrengths": "",
+      "category": "Orthopedic",
+      "rawCategory": "Ortho",
+      "features": "1. Contains Lidocaine 4%\n2. Provides targeted local pain relief\n3. Temporarily numbs the affected area\n4. Convenient adhesive patch format\n5. Direct application to the area of discomfort\n6. Can be worn for up to 12 hours\n7. Available in 5-patch and 10-patch packs\n8. Large 10 cm × 14 cm patch size for convenient coverage",
+      "usage": "1. Clean and dry the affected area.\n2. Remove the protective film from the patch.\n3. Apply the sticky side directly onto the skin over the affected area.\n4. Apply one patch at a time to the affected area.\n5. Remove the patch after a maximum application period of 12 hours.",
+      "isRx": false,
+      "prescription": "",
+      "closingLine": "Focused relief, exactly where you need it.",
+      "image": "/assets/images/zynatis.jpg",
+      "therapy": "Therapy - Orthopedic",
+      "isStore": true,
+      "marketplaces": [
+        {
+          "label": "5 patches",
+          "amazon": "https://www.amazon.ae/dp/B0GZS54DLJ",
+          "noon": "https://www.noon.com/uae-en/product/ZDF98EEB19D274EB5E87AZ/p/?o=f9c863a10b8f642a"
+        },
+        {
+          "label": "10 patches",
+          "amazon": "https://www.amazon.ae/dp/B0H42NX1Y2"
+        }
+      ]
     },
     {
       "id": "febuvent",
@@ -380,16 +536,108 @@
       "description": "Discover effective uric-acid management with Febuvent Tablets. Formulated with Febuxostat, Febuvent helps lower elevated uric acid levels and supports the long-term management of hyperuricemia associated with gout.",
       "packSize": "30 tablets",
       "availableStrengths": "40 mg, 80 mg",
-      "category": "Orthopedic & Pain Care",
+      "category": "Orthopedic",
       "rawCategory": "Ortho",
-      "features": "1. prevent accumulation/recrytallization of uric acid in joints.\n2.Xanthine oxidase inhibitor\n3. Helps reduce elevated serum uric acid levels\n4. Available in 40 mg and 80 mg strengths\n5. Convenient oral tablet formulation",
+      "features": "1. prevent accumulation/recrystallization of uric acid in joints.\n2.Xanthine oxidase inhibitor\n3. Helps reduce elevated serum uric acid levels\n4. Available in 40 mg and 80 mg strengths\n5. Convenient oral tablet formulation",
       "usage": "Febuvent should be taken exactly as prescribed by a healthcare professional.\n\nThe appropriate dose should be determined based on the patient's clinical condition, serum uric acid levels, renal function, treatment response, and applicable prescribing guidance.",
       "isRx": true,
       "prescription": "Prescription (Rx)",
       "closingLine": "Keep uric acid under control with dependable daily therapy.",
       "image": "/assets/images/febuvent-40mg.jpg",
-      "images": [{"label": "40 mg", "src": "/assets/images/febuvent-40mg.jpg"}, {"label": "80 mg", "src": "/assets/images/febuvent-80mg.jpg"}],
-      "therapy": "Therapy - Orthopedic & Pain Care",
+      "images": [
+        {
+          "label": "40 mg",
+          "src": "/assets/images/febuvent-40mg.jpg"
+        },
+        {
+          "label": "80 mg",
+          "src": "/assets/images/febuvent-80mg.jpg"
+        }
+      ],
+      "therapy": "Therapy - Orthopedic",
+      "isStore": false
+    },
+    {
+      "id": "breezex",
+      "name": "Breezex",
+      "tagline": "Cooling hydrogel pain relief that lasts up to 8 hours",
+      "composition": "Menthol",
+      "description": "Enjoy cooling, mess-free pain relief with Breezex Hydrogel Patches. Formulated with 6.5% Menthol, Breezex delivers a refreshing cooling sensation directly to areas of minor muscle and musculoskeletal discomfort, with comfortable wear for up to 8 hours.",
+      "packSize": "5 patches per box",
+      "availableStrengths": "",
+      "category": "Orthopedic",
+      "rawCategory": "Ortho",
+      "features": "1. 6.5% Menthol cooling formulation\n2. Provides targeted cooling pain relief\n3. Lasts for up to 8 hours\n4. Deep-penetrating cooling sensation\n5. Comfortable and breathable\n6. Stays securely in place\n7. Soft and flexible\n8. Mess-free application\n9. Can be worn discreetly under clothing\n10. Can be cut to the desired size\n11. Convenient ready-to-use hydrogel patch",
+      "usage": "Open the pouch and remove the patch.\n\nPeel away the protective film.\n\nApply the adhesive side directly to the affected area.\n\nEnsure the patch is positioned securely on clean, dry skin.",
+      "isRx": false,
+      "prescription": "Over-The-Counter (OTC)",
+      "closingLine": "Cool, comfortable relief that stays with you.",
+      "image": "/assets/images/breezex.jpg",
+      "therapy": "Therapy - Orthopedic",
+      "isStore": true,
+      "marketplaces": [
+        {
+          "amazon": "https://www.amazon.ae/dp/B0HKP1JBBZ",
+          "noon": "https://www.noon.com/uae-en/product/ZBB8C3EFE6BDBA4867C8BZ/p/?o=b0aed89968238cfd"
+        }
+      ]
+    },
+    {
+      "id": "zyflex",
+      "name": "Zyflex",
+      "tagline": "Warm and cold therapy patch for long-lasting relief",
+      "composition": "Wintergreen Oil, Menthol, Camphor, Eucalyptus Oil, Clove Oil",
+      "description": "Experience long-lasting relief with the Zyflex warm and cold therapy patch. Its powerful combination of natural ingredients provides targeted support for backache, joint pain, muscle pain and stiffness for up to 12 hours.",
+      "packSize": "9 patches (3 patches × 3 pouches)",
+      "availableStrengths": "",
+      "category": "Orthopedic",
+      "rawCategory": "Ortho",
+      "features": "1. Provides targeted topical pain relief\n2. Effective for up to 12 hours\n3. Helps relieve muscle pain and stiffness\n4. Suitable for joint and back discomfort\n5. Sweatproof and waterproof\n6. Designed to adhere securely to the skin\n7. Convenient patch format\n8. Clinically tested, as stated on the product packaging",
+      "usage": "Remove the patch from the pouch.\n\nPull the transparent release film away from the patch to expose a small adhesive section in the center.\n\nPlace the exposed adhesive area onto the affected part of the body.\n\nPull away the remaining release film completely.\n\nGently press the edges of the patch to ensure secure adhesion.",
+      "isRx": false,
+      "prescription": "Over-The-Counter (OTC)",
+      "closingLine": "Powerful multi-ingredient relief for active days.",
+      "image": "/assets/images/zyflex.jpg",
+      "therapy": "Therapy - Orthopedic",
+      "isStore": true,
+      "marketplaces": [
+        {
+          "amazon": "https://www.amazon.ae/dp/B0HKNSCVT4",
+          "noon": "https://www.noon.com/uae-en/product/Z5B864AF17DE9D9131510Z/p/?o=f5cb3010670d1fcc"
+        }
+      ]
+    },
+    {
+      "id": "vildagard",
+      "name": "Vildagard",
+      "tagline": "Better control daily",
+      "composition": "Vildagliptin + Metformin Hydrochloride",
+      "description": "Discover convenient dual-action support for type 2 diabetes management with Vildagard. Combining Vildagliptin and Metformin, Vildagard works through complementary mechanisms to help improve blood-glucose control, with multiple strengths to suit individual treatment needs.",
+      "packSize": "60 film-coated tablets",
+      "availableStrengths": "50/500 mg, 50/850 mg, 50/1000 mg",
+      "category": "Metabolic & Diabetes",
+      "rawCategory": "Metabolics",
+      "features": "1. Enhances glycemic control with 1.1% HbA1c reduction\n2. addresses key underlying defects of type 2 diabetes\n3. associated with low risk of hypoglycemia and weight neutrality\n4. Fixed-dose combination of Vildagliptin + Metformin\n5. Dual-mechanism approach to blood-glucose management\n6.cAvailable in three strengths\n7. Film-coated tablet formulation\n8. Convenient combination therapy\n9. 60-tablet pack",
+      "usage": "Vildagard should be taken exactly as prescribed by a healthcare professional.\n\nThe dose should be individualized according to the patient's current treatment, blood-glucose control, kidney function and tolerability. Vildagliptin/Metformin combinations are commonly administered with food to help reduce gastrointestinal effects associated with Metformin. The recommended maximum daily dose of Vildagliptin is generally 100 mg.",
+      "isRx": true,
+      "prescription": "Prescription (Rx)",
+      "closingLine": "Two complementary mechanisms for confident glucose management.",
+      "image": "/assets/images/vildagard-50-500mg.jpg",
+      "images": [
+        {
+          "label": "50/500 mg",
+          "src": "/assets/images/vildagard-50-500mg.jpg"
+        },
+        {
+          "label": "50/850 mg",
+          "src": "/assets/images/vildagard-50-850mg.jpg"
+        },
+        {
+          "label": "50/1000 mg",
+          "src": "/assets/images/vildagard-50-1000mg.jpg"
+        }
+      ],
+      "therapy": "Therapy - Metabolic & Diabetes",
       "isStore": false
     },
     {
@@ -408,7 +656,16 @@
       "prescription": "Prescription (Rx)",
       "closingLine": "Flexible strengths for effective thyroid management.",
       "image": "/assets/images/akthyod-5mg.jpg",
-      "images": [{"label": "5 mg", "src": "/assets/images/akthyod-5mg.jpg"}, {"label": "20 mg", "src": "/assets/images/akthyod-20mg.jpg"}],
+      "images": [
+        {
+          "label": "5 mg",
+          "src": "/assets/images/akthyod-5mg.jpg"
+        },
+        {
+          "label": "20 mg",
+          "src": "/assets/images/akthyod-20mg.jpg"
+        }
+      ],
       "therapy": "Therapy - Metabolic & Diabetes",
       "isStore": false
     },
@@ -458,9 +715,60 @@
       "marketplaces": [
         {
           "amazon": "https://www.amazon.ae/dp/B0DKVN4F6S",
+          "trendyol": "https://www.trendyol.ae/nourisil-md/advanced-silicon-scar-gel-with-5-premium-silicons-scar-removal-gel-30-gm-p-943942989",
           "noon": "https://www.noon.com/uae-en/product/Z6CACD890E5DC2E87FB39Z/p/?o=z6cacd890e5dc2e87fb39z-1"
         }
       ]
+    },
+    {
+      "id": "calmivenal-gel",
+      "name": "Calmivenal Gel",
+      "tagline": "Simple solution for a delicate problem",
+      "composition": "Diosmin, Hesperidin, Oak Bark Extract, Carbomer 940",
+      "description": "Discover targeted comfort with Calmivenal Gel, specially formulated for local hemorrhoid care. Its soothing combination of ingredients helps relieve irritation, itching, burning, swelling and discomfort while supporting recovery of sensitive skin in the affected area.",
+      "packSize": "40 g gel",
+      "availableStrengths": "",
+      "category": "Gastroenterology",
+      "rawCategory": "Gastroenterology",
+      "features": "1. Helps relieve itching and burning\n2. Helps soothe irritation and discomfort\n3. Helps reduce swelling associated with hemorrhoids\n4. Supports recovery of irritated skin and mucous membranes\n5. Combination of flavonoids and botanical components\n6. Designed specifically for application in the anal area",
+      "usage": "Apply Calmivenal Gel to the affected anal area according to the instructions provided with the product or as advised by a healthcare professional.\n\nThe area should be cleaned gently before application.",
+      "isRx": false,
+      "prescription": "",
+      "closingLine": "Soothing local care where comfort matters most.",
+      "image": "/assets/images/calmivenal-gel.jpg",
+      "therapy": "Therapy - Gastroenterology",
+      "isStore": true,
+      "marketplaces": [
+        {
+          "amazon": "https://www.amazon.ae/dp/B0DHNZ6KXK",
+          "noon": "https://www.noon.com/uae-en/product/Z53C9D66F463C0E80D31BZ/p/?o=z53c9d66f463c0e80d31bz-1"
+        }
+      ]
+    },
+    {
+      "id": "laxafe",
+      "name": "Laxafe",
+      "tagline": "Gentle relief, ready to drink",
+      "composition": "Macrogol 4000 (PEG), Simethicone",
+      "description": "Laxafe is a ready-to-drink, orange-flavored oral liquid for chronic constipation, especially when it comes with gas and bloating.",
+      "packSize": "10 sachets × 30 ml",
+      "availableStrengths": "",
+      "category": "Gastroenterology",
+      "rawCategory": "Gastroenterology",
+      "features": "1. Helps relieve chronic constipation\n2. Eases gas and bloating that come with constipation\n3. Ready to drink, with no mixing needed\n4. Pleasant orange flavor, sweetened with sucralose\n5. Suitable for adults and children from 1 year\n6. CE-marked medical device, made in Italy",
+      "usage": "Children 1 to 6 years: 1 sachet a day.\nAdults and children over 6 years: 2 sachets a day.\n\nTake between meals, straight from the sachet or diluted in a little water. Store at 15 to 25°C. If symptoms continue, consult a physician and read the package leaflet before use.",
+      "isRx": false,
+      "prescription": "",
+      "closingLine": "Comfortable, regular relief, one sachet at a time.",
+      "image": "/assets/images/laxafe.webp",
+      "images": [
+        {
+          "label": "Pack",
+          "src": "/assets/images/laxafe.webp"
+        }
+      ],
+      "therapy": "Therapy - Gastroenterology",
+      "isStore": false
     },
     {
       "id": "nevral",
@@ -470,19 +778,20 @@
       "description": "Support healthier nerve function with Nevral, a carefully selected blend of antioxidants, amino-acid derivatives and essential B vitamins. Its comprehensive formula is designed to support peripheral nerve health, cellular energy and everyday nervous-system function.",
       "packSize": "30 tablets (3 × 10 blister packs)",
       "availableStrengths": "",
-      "category": "CNS & Neurology",
+      "category": "Nutraceuticals",
       "rawCategory": "CNS",
       "features": "1. Supports normal nerve function\n2. Provides antioxidant support\n3. Helps support peripheral nerve health\n4. Contains Alpha Lipoic Acid and Quercetin\n5. Provides essential B vitamins involved in nervous-system function\n6. Convenient once-daily tablet formulation",
       "usage": "1 tablet daily, preferably during the main meal, or as directed by a healthcare professional.",
-      "isRx": true,
-      "prescription": "Prescription (Rx)",
+      "isRx": false,
+      "prescription": "",
       "closingLine": "Everyday nutritional support for healthier nerve function.",
       "image": "/assets/images/nevral.jpg",
-      "therapy": "Therapy - CNS & Neurology",
+      "therapy": "Therapy - Nutraceuticals",
       "isStore": true,
       "marketplaces": [
         {
           "amazon": "https://www.amazon.ae/dp/B0H9NQGLFZ",
+          "trendyol": "https://www.trendyol.ae/abm/nevral-natural-supplements-for-neuropathic-pain-nerve-pain-relief-support-supplement-30-tablets-p-1064680852",
           "noon": "https://www.noon.com/uae-en/product/ZB4783E6302311BADBF1FZ/p/?o=zb4783e6302311badbf1fz-1"
         }
       ]
@@ -495,20 +804,30 @@
       "description": "Experience a calmer, more balanced day with Calmi Relax. This unique combination of standardized botanical extracts and magnesium is designed to support relaxation, emotional balance and normal nervous-system function during times of everyday stress.",
       "packSize": "30 tablets (2 × 15 blister packs)",
       "availableStrengths": "",
-      "category": "CNS & Neurology",
+      "category": "Nutraceuticals",
       "rawCategory": "CNS",
       "features": "1. Combination of herbal extracts and magnesium\n2. Contains Valerian, Rhodiola, Hawthorn and Passiflora\n3. Standardized botanical extracts\n4. Supports the central nervous system\n5. Convenient tablet formulation",
       "usage": "Recommends 1–2 tablets daily.",
-      "isRx": true,
-      "prescription": "Prescription (Rx)",
+      "isRx": false,
+      "prescription": "",
       "closingLine": "A balanced botanical formula for calmer, more relaxed days.",
       "image": "/assets/images/calmirelax-front.jpg",
-      "images": [{"label": "Pack", "src": "/assets/images/calmirelax-front.jpg"}, {"label": "With tablets", "src": "/assets/images/calmirelax-pills.jpg"}],
-      "therapy": "Therapy - CNS & Neurology",
+      "images": [
+        {
+          "label": "Pack",
+          "src": "/assets/images/calmirelax-front.jpg"
+        },
+        {
+          "label": "With tablets",
+          "src": "/assets/images/calmirelax-pills.jpg"
+        }
+      ],
+      "therapy": "Therapy - Nutraceuticals",
       "isStore": true,
       "marketplaces": [
         {
-          "amazon": "https://www.amazon.ae/dp/B0DHF4J5MX"
+          "amazon": "https://www.amazon.ae/dp/B0DHF4J5MX",
+          "trendyol": "https://www.trendyol.ae/lab-botanic-bavaria/calmirelax-vitamin-supplements-natural-stress-relief-tablets-30-p-952821681"
         }
       ]
     },
@@ -516,20 +835,29 @@
       "id": "calmi-dormin",
       "name": "Calmi Dormin",
       "tagline": "A good night's sleep is the pillar of health",
-      "composition": "Valerian Extract 250 mg, Lemon Balm Extract 200 mg, Linden Flower Extract 150 mg",
+      "composition": "Valerian Extract, Lemon Balm Extract, Linden Flower Extract",
       "description": "Welcome more restful nights with Calmi Dormin. Combining Valerian, Lemon Balm and Linden Flower extracts, this carefully crafted formula supports relaxation and helps create a calmer, more comfortable bedtime routine.",
       "packSize": "30 tablets (2 × 15 blister packs)",
       "availableStrengths": "",
-      "category": "CNS & Neurology",
+      "category": "Nutraceuticals",
       "rawCategory": "CNS",
       "features": "1. Combination of three standardized botanical extracts\n2. Contains Valerian, Lemon Balm and Linden Flower\n3. Provides 250 mg Valerian Extract per tablet\n4. Standardized concentrations of key botanical constituents\n5. Convenient oral tablet formulation",
       "usage": "Take 1 to 2 tablets per day, or as recommended by a healthcare professional.",
-      "isRx": true,
-      "prescription": "Prescription (Rx)",
+      "isRx": false,
+      "prescription": "",
       "closingLine": "Unwind naturally and support a more restful night.",
       "image": "/assets/images/calmidormin-night.jpg",
-      "images": [{"label": "Pack", "src": "/assets/images/calmidormin-night.jpg"}, {"label": "With tablets", "src": "/assets/images/calmidormin-pills.jpg"}],
-      "therapy": "Therapy - CNS & Neurology",
+      "images": [
+        {
+          "label": "Pack",
+          "src": "/assets/images/calmidormin-night.jpg"
+        },
+        {
+          "label": "With tablets",
+          "src": "/assets/images/calmidormin-pills.jpg"
+        }
+      ],
+      "therapy": "Therapy - Nutraceuticals",
       "isStore": true,
       "marketplaces": [
         {
@@ -538,240 +866,212 @@
       ]
     },
     {
-      "id": "calmivenal-gel",
-      "name": "Calmivenal Gel",
-      "tagline": "Simple solution for a delicate problem",
-      "composition": "Diosmin, Hesperidin, Oak Bark Extract, Carbomer 940",
-      "description": "Discover targeted comfort with Calmivenal Gel, specially formulated for local haemorrhoid care. Its soothing combination of ingredients helps relieve irritation, itching, burning, swelling and discomfort while supporting recovery of sensitive skin in the affected area.",
-      "packSize": "40 g gel",
+      "id": "sheida-vitamin-c-serum",
+      "name": "SHEIDA Hydrating Vitamin C Serum",
+      "tagline": "Brighter, more even-looking skin",
+      "composition": "Vitamin C, Hyaluronic Acid, Ferulic Acid, Vitamin E",
+      "description": "A hydrating S.O.S concentrate face serum that combines Vitamin C with Hyaluronic Acid, Ferulic Acid and Vitamin E to help brighten the complexion, reduce the look of dark spots and keep skin hydrated.",
+      "packSize": "30 ml",
+      "image": "/assets/images/sheida-vitamin-c-serum.webp",
       "availableStrengths": "",
-      "category": "Anorectal Care",
-      "rawCategory": "Gastro",
-      "features": "1. Helps relieve itching and burning\n2. Helps soothe irritation and discomfort\n3. Helps reduce swelling associated with haemorrhoids\n4. Supports recovery of irritated skin and mucous membranes\n5. Combination of flavonoids and botanical components\n6. Designed specifically for application in the anal area",
-      "usage": "Apply Calmivenal Gel to the affected anal area according to the instructions provided with the product or as advised by a healthcare professional.\n\nThe area should be cleaned gently before application.",
-      "isRx": true,
-      "prescription": "Prescription (Rx)",
-      "closingLine": "Soothing local care where comfort matters most.",
-      "image": "/assets/images/calmivenal-gel.jpg",
-      "therapy": "Therapy - Anorectal Care",
-      "isStore": true,
-      "marketplaces": [
-        {
-          "amazon": "https://www.amazon.ae/dp/B0DHNZ6KXK",
-          "noon": "https://www.noon.com/uae-en/product/Z53C9D66F463C0E80D31BZ/p/?o=z53c9d66f463c0e80d31bz-1"
-        }
-      ]
-    },
-    {
-      "id": "troximetacin-gel",
-      "name": "Troximetacin Gel",
-      "tagline": "Feel light and liberated",
-      "composition": "Indomethacin + Troxerutin",
-      "description": "Experience targeted relief with Troximetacin Gel, a dual-action topical formula combining Indomethacin and Troxerutin. Designed for joint and muscle discomfort, it helps relieve pain, inflammation and localized swelling where you need it most.",
-      "packSize": "40 g gel",
-      "availableStrengths": "",
-      "category": "Orthopedic & Pain Care",
-      "rawCategory": "Ortho",
-      "features": "1. Dual-action combination of Indomethacin and Troxerutin\n2. Helps relieve localized pain and inflammation\n3. Helps reduce swelling\n4. Designed for targeted topical application\n5. Suitable for musculoskeletal and orthopedic care",
-      "usage": "Apply a suitable amount of Troximetacin Gel to the affected area and gently massage into the skin, according to the product leaflet or as directed by a healthcare professional.\n\nWash hands after application unless the hands are the area being treated.",
-      "isRx": true,
-      "prescription": "Prescription (Rx)",
-      "closingLine": "Targeted relief that goes straight to the area of discomfort.",
-      "image": "/assets/images/troximetacin-gel.jpg",
-      "therapy": "Therapy - Orthopedic & Pain Care",
-      "isStore": true,
-      "marketplaces": [
-        {
-          "amazon": "https://www.amazon.ae/dp/B0DHFBB1PH",
-          "noon": "https://www.noon.com/uae-en/product/ZB1CDBA39356435B4D560Z/p/?o=ff932a2286c830fc"
-        }
-      ]
-    },
-    {
-      "id": "breezex",
-      "name": "Breezex",
-      "tagline": "Cooling hydrogel pain relief that lasts up to 8 hours",
-      "composition": "Menthol 6.5%",
-      "description": "Enjoy cooling, mess-free pain relief with Breezex Hydrogel Patches. Formulated with 6.5% Menthol, Breezex delivers a refreshing cooling sensation directly to areas of minor muscle and musculoskeletal discomfort, with comfortable wear for up to 8 hours.",
-      "packSize": "5 patches per box",
-      "availableStrengths": "",
-      "category": "Orthopedic & Pain Care",
-      "rawCategory": "Ortho",
-      "features": "1. 6.5% Menthol cooling formulation\n2. Provides targeted cooling pain relief\n3. Lasts for up to 8 hours\n4. Deep-penetrating cooling sensation\n5. Comfortable and breathable\n6. Stays securely in place\n7. Soft and flexible\n8. Mess-free application\n9. Can be worn discreetly under clothing\n10. Can be cut to the desired size\n11. Convenient ready-to-use hydrogel patch",
-      "usage": "Open the pouch and remove the patch.\n\nPeel away the protective film.\n\nApply the adhesive side directly to the affected area.\n\nEnsure the patch is positioned securely on clean, dry skin.",
+      "category": "Cosmetics",
+      "rawCategory": "Cosmetics",
+      "features": "",
+      "usage": "",
       "isRx": false,
-      "prescription": "Over-The-Counter (OTC)",
-      "closingLine": "Cool, comfortable relief that stays with you.",
-      "image": "/assets/images/breezex.jpg",
-      "therapy": "Therapy - Orthopedic & Pain Care",
+      "prescription": "",
+      "closingLine": "",
+      "images": [
+        {
+          "label": "Pack",
+          "src": "/assets/images/sheida-vitamin-c-serum.webp"
+        }
+      ],
+      "therapy": "Therapy - Cosmetics",
       "isStore": true,
       "marketplaces": [
         {
-          "amazon": "https://www.amazon.ae/dp/B0HKP1JBBZ",
-          "noon": "https://www.noon.com/uae-en/product/ZBB8C3EFE6BDBA4867C8BZ/p/?o=b0aed89968238cfd"
+          "amazon": "https://www.amazon.ae/dp/B0GKCJBL2G",
+          "noon": "https://www.noon.com/uae-en/sheida-hydrating-s-o-s-concentre-vitamin-c-face-serum-with-hyaluronic-acid-dark-spot-removing-serum-vitamin-c-serum-with-ferulic-acid-and-vitamin-e-anti-aging-and-brightening-serum-pure-vitamin-c-skin-care-serum-30ml/Z369383783D4242ADA302Z/p/",
+          "trendyol": "https://www.trendyol.ae/sheida/vitamin-c-hydrating-face-serum-with-hyaluronic-acid-and-vitamin-e-anti-aging-and-brightening-serum-p-1090064368"
         }
       ]
     },
     {
-      "id": "zyflex",
-      "name": "Zyflex – Warm and Cold Therapy Patch",
-      "tagline": "Warm and cold therapy patch for long-lasting relief",
-      "composition": "Wintergreen Oil 7%, Menthol 7%, Camphor 7%, Eucalyptus Oil 1%, Clove Oil 1%",
-      "description": "Experience long-lasting relief with the Zyflex warm and cold therapy patch. Its powerful combination of natural ingredients provides targeted support for backache, joint pain, muscle pain and stiffness for up to 12 hours.",
-      "packSize": "9 patches (3 patches × 3 pouches)",
+      "id": "sheida-endless-youth-serum",
+      "name": "SHEIDA Endless Youth Anti-Aging Serum",
+      "tagline": "Radiant, youthful skin in every drop",
+      "composition": "Hyaluronic Acid, Ribose",
+      "description": "A lightweight, fast-absorbing anti-aging face serum that deeply hydrates, helps plump the look of fine lines and wrinkles, refines skin texture and evens skin tone. Suitable for all skin types.",
+      "packSize": "40 ml",
+      "image": "/assets/images/sheida-endless-youth-serum.webp",
       "availableStrengths": "",
-      "category": "Orthopedic & Pain Care",
-      "rawCategory": "Ortho",
-      "features": "1. Provides targeted topical pain relief\n2. Effective for up to 12 hours\n3. Helps relieve muscle pain and stiffness\n4. Suitable for joint and back discomfort\n5. Sweatproof and waterproof\n6. Designed to adhere securely to the skin\n7. Convenient patch format\n8. Clinically tested, as stated on the product packaging",
-      "usage": "Remove the patch from the pouch.\n\nPull the transparent release film away from the patch to expose a small adhesive section in the center.\n\nPlace the exposed adhesive area onto the affected part of the body.\n\nPull away the remaining release film completely.\n\nGently press the edges of the patch to ensure secure adhesion.",
+      "category": "Cosmetics",
+      "rawCategory": "Cosmetics",
+      "features": "",
+      "usage": "",
       "isRx": false,
-      "prescription": "Over-The-Counter (OTC)",
-      "closingLine": "Powerful multi-ingredient relief for active days.",
-      "image": "/assets/images/zyflex.jpg",
-      "therapy": "Therapy - Orthopedic & Pain Care",
+      "prescription": "",
+      "closingLine": "",
+      "images": [
+        {
+          "label": "Pack",
+          "src": "/assets/images/sheida-endless-youth-serum.webp"
+        }
+      ],
+      "therapy": "Therapy - Cosmetics",
       "isStore": true,
       "marketplaces": [
         {
-          "amazon": "https://www.amazon.ae/dp/B0HKNSCVT4",
-          "noon": "https://www.noon.com/uae-en/product/Z5B864AF17DE9D9131510Z/p/?o=f5cb3010670d1fcc"
+          "amazon": "https://www.amazon.ae/dp/B086CCLM6J",
+          "noon": "https://www.noon.com/uae-en/sheida-endless-youth-anti-aging-serum-radiant-youthful-skin-in-every-drop-reduces-pigment-spots-plumps-up-wrinkles-refines-skin-texture-for-all-skin-types-40ml/Z221496545A4B21D95CBEZ/p/",
+          "trendyol": "https://www.trendyol.ae/sheida/endless-youth-collagen-boosting-face-serum-anti-aging-face-serum-reduces-fine-lines-wrinkles-p-8480518"
         }
       ]
     },
     {
-      "id": "zynatis",
-      "name": "Zynatis",
-      "tagline": "Precision pain relief",
-      "composition": "Lidocaine 4%",
-      "description": "Discover focused local pain relief with Zynatis Lidocaine 4% Patch. Designed to deliver Lidocaine directly to the affected area, Zynatis helps temporarily numb localized discomfort in a clean, convenient patch format that can be worn for up to 12 hours.",
-      "packSize": "5-patch and 10-patch packs · Patch size: 10 × 14 cm",
+      "id": "sheida-eye-serum",
+      "name": "SHEIDA Radiant Anti-Aging Eye Serum",
+      "tagline": "A little attention for your eyes",
+      "composition": "Hyaluronic Acid, Ribose, Collagen",
+      "description": "An eye contour serum with Hyaluronic Acid and Ribose Collagen that supports skin elasticity, helps reduce the look of fine lines and dark circles, and leaves the under-eye area brighter and lifted. For men and women.",
+      "packSize": "15 ml",
+      "image": "/assets/images/sheida-eye-serum.webp",
       "availableStrengths": "",
-      "category": "Orthopedic & Pain Care",
-      "rawCategory": "Ortho",
-      "features": "1. Contains Lidocaine 4%\n2. Provides targeted local pain relief\n3. Temporarily numbs the affected area\n4. Convenient adhesive patch format\n5. Direct application to the area of discomfort\n6. Can be worn for up to 12 hours\n7. Available in 5-patch and 10-patch packs\n8. Large 10 cm × 14 cm patch size for convenient coverage",
-      "usage": "1. Clean and dry the affected area.\n2. Remove the protective film from the patch.\n3. Apply the sticky side directly onto the skin over the affected area.\n4. Apply one patch at a time to the affected area.\n5. Remove the patch after a maximum application period of 12 hours.",
-      "isRx": true,
-      "prescription": "Prescription (Rx)",
-      "closingLine": "Focused relief, exactly where you need it.",
-      "image": "/assets/images/zynatis.jpg",
-      "therapy": "Therapy - Orthopedic & Pain Care",
+      "category": "Cosmetics",
+      "rawCategory": "Cosmetics",
+      "features": "",
+      "usage": "",
+      "isRx": false,
+      "prescription": "",
+      "closingLine": "",
+      "images": [
+        {
+          "label": "Pack",
+          "src": "/assets/images/sheida-eye-serum.webp"
+        }
+      ],
+      "therapy": "Therapy - Cosmetics",
       "isStore": true,
       "marketplaces": [
         {
-          "label": "5 patches",
-          "amazon": "https://www.amazon.ae/dp/B0GZS54DLJ",
-          "noon": "https://www.noon.com/uae-en/product/ZDF98EEB19D274EB5E87AZ/p/?o=f9c863a10b8f642a"
-        },
-        {
-          "label": "10 patches",
-          "amazon": "https://www.amazon.ae/dp/B0H42NX1Y2"
+          "amazon": "https://www.amazon.ae/dp/B0H42SGTBZ",
+          "noon": "https://www.noon.com/uae-en/sheida-anti-aging-eye-serum-15ml-uplifting-brightening-action-super-eye-line-preventor-eye-contour-serum/Z18CAB33A9C7162FD435BZ/p/",
+          "trendyol": "https://www.trendyol.ae/sheida/anti-aging-eye-serum-p-124358716"
         }
       ]
     },
     {
-      "id": "zybitel",
-      "name": "Zybitel",
-      "tagline": "Dual-action BP control, once daily",
-      "composition": "Telmisartan + Amlodipine",
-      "description": "Experience the convenience of two antihypertensive agents in one tablet with Zybitel. Combining Telmisartan and Amlodipine, Zybitel provides complementary action to support effective blood-pressure control in patients who require combination therapy.",
-      "packSize": "28 tablets (4 × 7)",
-      "availableStrengths": "80/5 mg, 80/10 mg",
-      "category": "Cardiovascular",
-      "rawCategory": "Cardiovascular",
-      "features": "1. Fixed-dose combination of Telmisartan + Amlodipine\n2. Dual-mechanism antihypertensive therapy\n3. Available in 80/5 mg and 80/10 mg strengths\n4. Metabolically neutral safe inn diabetes paitents\n5. Convenient single-tablet combination\n6. Suitable for individualized hypertension management",
-      "usage": "Zybitel should be taken exactly as prescribed by a healthcare professional.\n\nTelmisartan/Amlodipine combination tablets are generally administered once daily, with or without food. The dose should be individualized according to the patient's blood-pressure response, previous therapy and clinical condition.",
-      "isRx": true,
-      "prescription": "Prescription (Rx)",
-      "closingLine": "Dual-action cardiovascular support in one convenient dose.",
-      "image": "/assets/images/zybitel-80-5mg.jpg",
-      "images": [{"label": "80/5 mg", "src": "/assets/images/zybitel-80-5mg.jpg"}, {"label": "80/10 mg", "src": "/assets/images/zybitel-80-10mg.jpg"}],
-      "therapy": "Therapy - Cardiovascular",
-      "isStore": false
+      "id": "sheida-sleeping-mask",
+      "name": "SHEIDA Mineral Ultimate Lifting Sleeping Mask",
+      "tagline": "Overnight care while you sleep",
+      "composition": "Vitamin E, Hyaluronic Acid",
+      "description": "An overnight facial mask with Vitamin E and Hyaluronic Acid that hydrates, helps firm and refine the look of pores, and supports skin regeneration while you sleep. Suitable for all skin types.",
+      "packSize": "60 ml",
+      "image": "/assets/images/sheida-sleeping-mask.webp",
+      "availableStrengths": "",
+      "category": "Cosmetics",
+      "rawCategory": "Cosmetics",
+      "features": "",
+      "usage": "",
+      "isRx": false,
+      "prescription": "",
+      "closingLine": "",
+      "images": [
+        {
+          "label": "Pack",
+          "src": "/assets/images/sheida-sleeping-mask.webp"
+        }
+      ],
+      "therapy": "Therapy - Cosmetics",
+      "isStore": true,
+      "marketplaces": [
+        {
+          "amazon": "https://www.amazon.ae/dp/B0DK27RR8Z",
+          "noon": "https://www.noon.com/uae-en/sheida-ultimate-sleeping-overnight-facial-mask-collagen-hydrogel-mask-for-anti-aging-pore-minimizing-firming-with-vitamin-e-hyaluronic-acid-night-care-treatment-for-face-60ml/ZEB0288C02C115B1B36FBZ/p/",
+          "trendyol": "https://www.trendyol.ae/sheida/lifting-anti-aging-sleeping-mask-nourishing-night-treatment-vitamin-e-hyaluronic-acid-p-981880609"
+        }
+      ]
     },
     {
-      "id": "vildagard",
-      "name": "Vildagard",
-      "tagline": "Better control daily",
-      "composition": "Vildagliptin + Metformin Hydrochloride",
-      "description": "Discover convenient dual-action support for type 2 diabetes management with Vildagard. Combining Vildagliptin and Metformin, Vildagard works through complementary mechanisms to help improve blood-glucose control, with multiple strengths to suit individual treatment needs.",
-      "packSize": "60 film-coated tablets",
-      "availableStrengths": "50/500 mg, 50/850 mg, 50/1000 mg",
-      "category": "Metabolic & Diabetes",
-      "rawCategory": "Metabolics",
-      "features": "1. Enhances glycemic control with 1.1% HbA1c reduction\n2. addresses key underlying defects of type 2 diabites\n3. associated with low rissk of hypoglycemia and weight neutality\n4. Fixed-dose combination of Vildagliptin + Metformin\n5. Dual-mechanism approach to blood-glucose management\n6.cAvailable in three strengths\n7. Film-coated tablet formulation\n8. Convenient combination therapy\n9. 60-tablet pack",
-      "usage": "Vildagard should be taken exactly as prescribed by a healthcare professional.\n\nThe dose should be individualized according to the patient's current treatment, blood-glucose control, kidney function and tolerability. Vildagliptin/Metformin combinations are commonly administered with food to help reduce gastrointestinal effects associated with Metformin. The recommended maximum daily dose of Vildagliptin is generally 100 mg.",
-      "isRx": true,
-      "prescription": "Prescription (Rx)",
-      "closingLine": "Two complementary mechanisms for confident glucose management.",
-      "image": "/assets/images/vildagard-50-500mg.jpg",
-      "images": [{"label": "50/500 mg", "src": "/assets/images/vildagard-50-500mg.jpg"}, {"label": "50/850 mg", "src": "/assets/images/vildagard-50-850mg.jpg"}, {"label": "50/1000 mg", "src": "/assets/images/vildagard-50-1000mg.jpg"}],
-      "therapy": "Therapy - Metabolic & Diabetes",
-      "isStore": false
-    },
-    {
-      "id": "telmijub",
-      "name": "Telmijub",
-      "tagline": "Daily heart shield",
-      "composition": "Telmisartan",
-      "description": "Experience dependable blood-pressure management with Telmijub. Formulated with Telmisartan, this once-daily tablet helps relax blood vessels and support effective, long-term control of hypertension in a simple and convenient format.",
-      "packSize": "30 tablets",
-      "availableStrengths": "40 mg, 80 mg",
-      "category": "Cardiovascular",
-      "rawCategory": "Cardiovascular",
-      "features": "1. Contains Telmisartan\n2. Angiotensin II receptor blocker (ARB)\n3. Helps manage high blood pressure\n4. Available in 40 mg and 80 mg strengths\n5. Convenient oral tablet formulation\n6. 30-tablet pack",
-      "usage": "Telmijub should be taken exactly as prescribed by a healthcare professional.\n\nFor hypertension, the commonly effective Telmisartan dose is 40 mg once daily. In patients whose blood pressure is not adequately controlled, the dose may be increased to 80 mg once daily, depending on clinical response and medical advice.",
-      "isRx": true,
-      "prescription": "Prescription (Rx)",
-      "closingLine": "Simple once-daily support for long-term blood-pressure control.",
-      "image": "/assets/images/telmijub-40mg.jpg",
-      "images": [{"label": "40 mg", "src": "/assets/images/telmijub-40mg.jpg"}, {"label": "80 mg", "src": "/assets/images/telmijub-80mg.jpg"}],
-      "therapy": "Therapy - Cardiovascular",
-      "isStore": false
+      "id": "sheida-sunscreen-spf50",
+      "name": "SHEIDA Écran Solaire SPF 50+",
+      "tagline": "Daily sun care with hydration",
+      "composition": "Broad-spectrum UVA + UVB filters",
+      "description": "A lightweight, hydrating facial sun cream with broad-spectrum UVA and UVB protection. Fast-absorbing and non-greasy with no white cast, it works on its own or under makeup and suits all skin types.",
+      "packSize": "75 ml",
+      "image": "/assets/images/sheida-sunscreen-spf50.webp",
+      "availableStrengths": "",
+      "category": "Cosmetics",
+      "rawCategory": "Cosmetics",
+      "features": "",
+      "usage": "",
+      "isRx": false,
+      "prescription": "",
+      "closingLine": "",
+      "images": [
+        {
+          "label": "Pack",
+          "src": "/assets/images/sheida-sunscreen-spf50.webp"
+        }
+      ],
+      "therapy": "Therapy - Cosmetics",
+      "isStore": true,
+      "marketplaces": [
+        {
+          "amazon": "https://www.amazon.ae/dp/B0HJ3PBL4L",
+          "noon": "https://www.noon.com/uae-en/sheida-ecran-solaire-uva-uvb-sun-protection-hydrating-cream-spf-50-sunscreen-sun-block-cream-75ml/ZBF42A1B6D571AC741ED0Z/p/",
+          "trendyol": "https://www.trendyol.ae/sheida/ecran-solaire-sunscreen-for-pigmentation-and-dark-spots-uva-uvb-spf-50-sun-cream-for-face-p-981867347"
+        }
+      ]
     }
   ],
   "faqs": [
     {
-      "question": "What regions does Zyventa Biocare serve?",
-      "answer": "Zyventa Biocare serves the Arabian Gulf (GCC) countries and the broader Middle East and North Africa (MENA) markets, connecting international healthcare brands with regional distributors, pharmacies, and healthcare systems."
+      "question": "What regions does Zyventa serve?",
+      "answer": "Zyventa serves the Arabian Gulf (GCC) countries and the broader Middle East and North Africa (MENA) markets, connecting international healthcare brands with regional distributors, pharmacies, and healthcare systems."
     },
     {
-      "question": "What services does Zyventa Biocare offer?",
-      "answer": "Zyventa Biocare integrates five core divisions: Business Development & Partnerships, Regulatory Affairs & Compliance, Strategic Marketing, Medical Sales Detailing, and Seamless Pharmacy Distribution."
+      "question": "What services does Zyventa offer?",
+      "answer": "Zyventa integrates five core divisions: Business Development & Partnerships, Regulatory Affairs & Compliance, Strategic Marketing, Medical Sales Detailing, and Seamless Pharmacy Distribution."
     },
     {
-      "question": "How does Zyventa Biocare ensure compliance with regulatory requirements?",
+      "question": "How does Zyventa ensure compliance with regulatory requirements?",
       "answer": "Our in-house regulatory team closely coordinates with regional health authorities including MOHAP (UAE) and other GCC bodies to manage product dossiers, fast-track registration, and maintain rigorous pharmacovigilance standards."
     },
     {
-      "question": "What sets Zyventa Biocare's marketing strategies apart?",
+      "question": "What sets Zyventa's marketing strategies apart?",
       "answer": "Our marketing team combines traditional on-site detailing and medical education with innovative digital marketing strategies, creating comprehensive demand generation from concept to customer."
     },
     {
-      "question": "How does Zyventa Biocare manage its distribution network?",
-      "answer": "We supply hospitals, government bodies, retail pharmacy chains and online channels through Zyventa Trading, our MOH-approved Bait Al Mas drug store, Zyventa Biocare, and a network of licensed local distributors."
+      "question": "How does Zyventa manage its distribution network?",
+      "answer": "We supply hospitals, government bodies, retail pharmacy chains and online channels through Zyventa Trading, our MOH-approved Bait Al Mas drug store, Zyventa, and a network of licensed local distributors."
     }
   ],
   "blogs": [
     {
       "slug": "empowering-healthcare-vital-role",
-      "title": "Empowering Healthcare: The Vital Role of a Medicine Distributor and Online Seller",
-      "author": "The Zyventa Biocare Team",
+      "title": "Empowering Healthcare: Bringing Trusted Products Closer to Patients",
+      "author": "The Zyventa Team",
       "date": "March 29, 2024",
-      "excerpt": "In today's ever-evolving healthcare landscape, the importance of effective medicine distribution and online selling cannot be overstated. As a leading player in this field, Zyventa Biocare has positioned itself as a vital link between international healthcare companies and the burgeoning markets of the Arabian Gulf and the Middle East.",
+      "excerpt": "Healthcare keeps changing, and patients need trusted products they can reach, in the pharmacy and online. Since 2022, Zyventa has worked to bridge global healthcare companies and the people of the Middle East and North Africa.",
       "content": [
-        "In today's ever-evolving healthcare landscape, the importance of effective medicine distribution and online selling cannot be overstated. As a leading player in this field, Zyventa Biocare has positioned itself as a vital link between international healthcare companies and the burgeoning markets of the Arabian Gulf and the Middle East. With a firm commitment to bridging access gaps and promoting innovative healthcare solutions, Zyventa Biocare's role goes far beyond simply distributing medications. Therefore, it's about facilitating change and improving lives.",
-        "Zyventa Biocare was founded to serve as a link between international healthcare companies and the growing markets of Arabian Gulf and the Middle East. Zyventa Biocare bridges access gaps by partnering with global pharmaceutical and biotechnology companies to deploy and commercialize new pharmaceutical, biologics, and other healthcare solutions in the Middle East and North Africa (MENA) markets.",
-        "We recognize that our team is what makes us who we are. We pride ourselves on our professional, highly skilled and dedicated staff, each bringing their own unique skills to the business."
+        "Healthcare keeps changing, and patients need trusted products they can reach, in the pharmacy and online. Since 2022, Zyventa has worked to bridge global healthcare companies and the people of the Middle East and North Africa. Our role goes beyond bringing products to market: it is about closing gaps in access and helping people live healthier lives.",
+        "We develop our own brands with certified manufacturing partners and work with global pharmaceutical and biotechnology companies to bring new pharmaceuticals, nutraceuticals and other healthcare solutions to the MENA region. Each product is registered with the health authority of every market we serve, kept available through our MOH-approved drug stores, and offered on leading e-commerce stores so it reaches customers wherever they are.",
+        "Our team is what makes us who we are: professional, highly skilled and dedicated people, each bringing their own expertise to the business."
       ]
     }
   ],
   "categories": [
     "All",
     "Cardiovascular",
-    "CNS & Neurology",
-    "Orthopedic & Pain Care",
+    "CNS",
+    "Orthopedic",
     "Metabolic & Diabetes",
     "Dermatology",
-    "Anorectal Care"
+    "Gastroenterology",
+    "Nutraceuticals",
+    "Cosmetics"
   ],
   "portfolioGrowth": [
     {
@@ -809,7 +1109,7 @@
       },
       {
         "name": "Calmivenal Gel",
-        "use": "Haemorrhoids"
+        "use": "Hemorrhoids"
       },
       {
         "name": "Breezex",
@@ -817,19 +1117,15 @@
       },
       {
         "name": "Zynatis",
-        "use": "Lidocaine 4% patch"
+        "use": "Lidocaine patch"
       },
       {
-        "name": "Zyflex – Warm and Cold Therapy Patch",
-        "use": "Backache, joint and muscle pain"
+        "name": "Zyflex",
+        "use": "Warm and cold therapy patch"
       },
       {
         "name": "Nervease",
         "use": "Neuropathic pain"
-      },
-      {
-        "name": "Vildagard",
-        "use": "Diabetes"
       },
       {
         "name": "Nourisil MD",
@@ -838,13 +1134,14 @@
     ],
     "firstGenerics": [
       "Lacolep",
-      "Desvenzyl"
+      "Desvenzyl",
+      "Vildagard"
     ],
     "uaeFirsts": [
       "CalmiRelax",
       "CalmiDormin",
       "Breezex (up to 8 hours)",
-      "Zyflex – Warm and Cold Therapy Patch"
+      "Zyflex"
     ]
   },
   "productBadges": {
@@ -859,7 +1156,8 @@
     ],
     "firstGeneric": [
       "lacolep",
-      "desvenzyl"
+      "desvenzyl",
+      "vildagard"
     ],
     "owned": [
       "zyvenkar",
@@ -876,11 +1174,11 @@
   "whyPartner": [
     {
       "title": "Speed to market",
-      "description": "Streamlined regulatory processes and efficient logistics."
+      "description": "Seasoned leaders and a less complicated approval hierarchy."
     },
     {
       "title": "Regulatory expertise",
-      "description": "An in-house regulatory team and an MOH-approved retail operation."
+      "description": "An in-house regulatory team with streamlined regulatory processes and efficient logistics, backed by our own MOH-approved drug stores."
     },
     {
       "title": "Relationships",
@@ -888,38 +1186,38 @@
     },
     {
       "title": "Local presence",
-      "description": "On-the-ground teams with cultural insight."
+      "description": "On-the-ground teams with cultural insight, backed by our own digital marketing and e-commerce presence on leading online marketplaces."
     },
     {
       "title": "Full-chain control",
-      "description": "Proven first-to-market launches, from registration to the shelf."
+      "description": "Seven first-to-market launches, taken from registration to the shelf."
     }
   ],
   "partnerModels": [
     {
-      "id": "joint-development",
-      "title": "Joint product development",
-      "description": "R&D and clinical trials for regional needs."
+      "id": "market-access",
+      "title": "Market access",
+      "description": "World-class manufacturers seeking expansion across the GCC and MENA region can leverage our established distribution network, regulatory expertise, and dedicated sales force to achieve faster market entry and sustainable growth through a single, trusted partner."
     },
     {
       "id": "distribution",
-      "title": "Distribution agreements",
-      "description": "Network and sales force across the GCC and MENA."
+      "title": "Distribution opportunities",
+      "description": "Distributors and marketing companies looking to expand their portfolios can partner with us to access innovative, affordable healthcare solutions that address unmet medical needs and improve patient compliance."
     },
     {
-      "id": "market-entry",
-      "title": "New market entry support",
-      "description": "Regulatory expertise and local market intelligence."
+      "id": "joint-development",
+      "title": "Joint product development",
+      "description": "Collaborate with us to develop market-focused products tailored to regional healthcare needs. Combining our regulatory expertise and local market intelligence with your manufacturing capabilities enables the successful development and commercialization of differentiated healthcare solutions."
     }
   ],
   "verticals": [
     {
       "title": "Pharma marketing",
-      "description": "Brand strategy and commercialisation for own and partner products."
+      "description": "Brand strategy and commercialization for own and partner products."
     },
     {
       "title": "Bait Al Mas and Zyventa Biocare Drug Store",
-      "description": "Company-owned, licensed drug store approved by the UAE Ministry of Health (Sharjah), alongside Zyventa Biocare (Dubai)."
+      "description": "Company-owned, licensed drug stores in Sharjah and Dubai, both approved by the UAE Ministry of Health."
     },
     {
       "title": "E-commerce",
@@ -936,21 +1234,22 @@
   ],
   "warehouses": [
     {
-      "name": "Bait Al Mas Drug Store LLC",
-      "location": "Abu Shagara, Sharjah, UAE"
+      "name": "Zyventa Biocare Drug Store LLC",
+      "location": "Dubai, UAE"
     },
     {
-      "name": "Zyventa Biocare Drug Store LLC",
-      "location": "Al Qusais 4, Dubai, UAE"
+      "name": "Bait Al Mas Drug Store LLC",
+      "location": "Sharjah, UAE"
     }
   ],
   "scientificOffice": {
     "heading": "Scientific Office",
-    "name": "Sevana Pharma"
+    "name": "Sevana Pharma",
+    "location": "UAE"
   },
   "drugStore": {
     "name": "Bait Al Mas Drug Store LLC",
-    "location": "Abu Shagara, Sharjah",
+    "location": "Sharjah, UAE",
     "approval": "Approved by the UAE Ministry of Health",
     "role": "An anchor for own and partner brands, with direct visibility into patient demand."
   },
@@ -982,6 +1281,12 @@
     "calmi-relax",
     "calmi-dormin",
     "calmivenal-gel",
-    "troximetacin-gel"
+    "troximetacin-gel",
+    "sheida-vitamin-c-serum",
+    "sheida-endless-youth-serum",
+    "sheida-eye-serum",
+    "sheida-sleeping-mask",
+    "sheida-sunscreen-spf50",
+    "laxafe"
   ]
 }

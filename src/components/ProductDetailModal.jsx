@@ -7,7 +7,7 @@ import MarketplaceLinks from '@/components/MarketplaceLinks';
 
 export default function ProductDetailModal({ product, onClose, showMarketplaces = false }) {
   const variants = product.images || [];
-  const [variantIndex, setVariantIndex] = useState(0);
+  const [variantIndex, setVariantIndex] = useState(product.initialVariant || 0);
   const shown = variants[variantIndex] ? { ...product, image: variants[variantIndex].src } : product;
 
   // Close on Escape
