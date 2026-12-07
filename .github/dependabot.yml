@@ -1,0 +1,18 @@
+# Dependabot: once a month, check the site's npm packages for updates and open pull requests.
+# Security fixes are opened as soon as they are published, regardless of this schedule.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Dubai"
+    open-pull-requests-limit: 5
+    groups:
+      # One pull request for all small updates, so you review one change a month, not ten.
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "chore(deps)"
