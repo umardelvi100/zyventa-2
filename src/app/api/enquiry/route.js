@@ -18,7 +18,35 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// Simple per-visitor rate limit: at most 5 submissions per 10 minutes from one address.
+// It lives in the server's memory, so it resets on restart and each server instance counts
+// separately; for heavier protection also put Cloudflare or similar in front of the site.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map();
+
+function tooMany(ip) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_PER_WINDOW) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < WINDOW_MS)) hits.delete(k);
+  return false;
+}
+
 export async function POST(request) {
+  const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+  if (tooMany(ip)) {
+    return NextResponse.json({ error: 'too_many_requests' }, { status: 429, headers: { 'Retry-After': '600' } });
+  }
+  if (Number(request.headers.get('content-length') || 0) > 20000) {
+    return NextResponse.json({ error: 'invalid_request' }, { status: 413 });
+  }
+
   let body;
   try {
     body = await request.json();
