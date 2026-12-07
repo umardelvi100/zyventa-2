@@ -36,14 +36,62 @@ function useInView(ref, { once = true, rootMargin = '100000px 0px -10% 0px' } = 
   return inView;
 }
 
-// Fades and lifts its content into view. `stagger` animates each direct child
-// in turn instead (for grids and lists); `variant="bars"` grows .bar children.
+// Which way the visitor last scrolled, so content can enter from below when
+// scrolling down and from above when scrolling up.
+let lastY = 0;
+let scrollDirection = 'down';
+let dirListening = false;
+export function currentScrollDir() {
+  if (typeof window !== 'undefined' && !dirListening) {
+    dirListening = true;
+    lastY = window.scrollY;
+    window.addEventListener(
+      'scroll',
+      () => {
+        const y = window.scrollY;
+        if (Math.abs(y - lastY) > 2) scrollDirection = y > lastY ? 'down' : 'up';
+        lastY = y;
+      },
+      { passive: true }
+    );
+  }
+  return scrollDirection;
+}
+
+// Like useInView, but replays: it turns off again once the element has left the
+// screen, so content animates in every time it is scrolled to, down or up.
+function useReplayInView(ref) {
+  const [state, setState] = useState({ inView: false, dir: 'down' });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) {
+      setState({ inView: true, dir: 'down' });
+      return;
+    }
+    currentScrollDir();
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setState(entry.isIntersecting ? { inView: true, dir: currentScrollDir() } : (prev) => ({ ...prev, inView: false }));
+      },
+      { rootMargin: '0px 0px -8% 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+  return state;
+}
+
+// Fades and lifts its content into view every time it is scrolled to, from below
+// when scrolling down and from above when scrolling up. `stagger` animates each
+// direct child in turn instead (for grids and lists); `variant="bars"` grows
+// .bar children.
 export function Reveal({ as: Tag = 'div', stagger = false, variant, className = '', children, ...rest }) {
   const ref = useRef(null);
-  const inView = useInView(ref);
+  const { inView, dir } = useReplayInView(ref);
   const base = variant === 'bars' ? 'reveal-bars' : stagger ? 'reveal-stagger' : 'reveal-up';
   return (
-    <Tag ref={ref} className={`${base} ${inView ? 'is-visible' : ''} ${className}`} {...rest}>
+    <Tag ref={ref} className={`${base} ${inView ? 'is-visible' : ''} ${dir === 'up' ? 'rv-from-top' : ''} ${className}`} {...rest}>
       {children}
     </Tag>
   );

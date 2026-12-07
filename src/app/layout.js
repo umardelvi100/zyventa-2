@@ -1,6 +1,7 @@
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ScrollMotion from '@/components/ScrollMotion';
 
 export const metadata = {
   title: 'Zyventa | Creating healthy tomorrow',
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <Footer />
+        <ScrollMotion />
       </body>
     </html>
   );

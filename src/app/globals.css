@@ -633,3 +633,41 @@ html[data-blue="logo"] {
 .hex-drift { animation: hex-drift 24s linear infinite; }
 @keyframes hex-drift { from { background-position: 0 0; } to { background-position: 56px -97px; } }
 @media (prefers-reduced-motion: reduce) { .hex-drift { animation: none; } }
+
+/* Hero "scroll down" cue */
+.scroll-cue-mouse {
+  display: block; width: 22px; height: 36px; border: 2px solid rgb(255 255 255 / 0.9);
+  border-radius: 999px; position: relative;
+}
+.scroll-cue-dot {
+  position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px;
+  border-radius: 999px; background: #fff; animation: scroll-cue-dot 1.8s cubic-bezier(.4,0,.2,1) infinite;
+}
+.scroll-cue { animation: scroll-cue-bob 2.4s ease-in-out infinite; text-shadow: 0 1px 10px rgb(4 12 70 / 0.5); }
+@keyframes scroll-cue-dot {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  80% { opacity: 0; transform: translateY(13px); }
+  100% { opacity: 0; transform: translateY(13px); }
+}
+@keyframes scroll-cue-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue, .scroll-cue-dot { animation: none; } }
+
+/* Scroll motion: one entrance for the whole site, replayed down and up.
+   <Reveal> (.reveal-up / .reveal-stagger) and ScrollMotion's [data-rv] blocks share it. */
+@keyframes rise-in-down {
+  from { opacity: 0; transform: translate3d(0, -20px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.motion-ok .rv-from-top.reveal-up.is-visible,
+.motion-ok .rv-from-top.reveal-stagger.is-visible > * { animation-name: rise-in-down; }
+
+.motion-ok [data-rv]:not([data-rv-in]),
+.motion-reduce [data-rv]:not([data-rv-in]) { opacity: 0; }
+.motion-ok [data-rv][data-rv-in][data-rv-anim] {
+  animation: rise-in .7s cubic-bezier(.16,1,.3,1) var(--rv-d, 0s) backwards;
+}
+.motion-ok [data-rv-dir="up"][data-rv-in][data-rv-anim] { animation-name: rise-in-down; }
+.motion-reduce [data-rv][data-rv-in][data-rv-anim] {
+  animation: fade-in .9s ease var(--rv-d, 0s) backwards;
+}
